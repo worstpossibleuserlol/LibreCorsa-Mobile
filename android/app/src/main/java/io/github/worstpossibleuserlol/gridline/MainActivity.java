@@ -311,13 +311,13 @@ public final class MainActivity extends Activity {
                     switch (which) {
                         case 0:
                             applyGameSettings(
-                                    "{quality:'high',autoQuality:false,renderScale:1,sharpen:true,maxVisibleCars:'auto'}",
+                                    "{graphics:{quality:'high',autoQuality:false,renderScale:1,sharpen:true,maxVisibleCars:'auto'}}",
                                     "high fidelity selected"
                             );
                             break;
                         case 1:
                             applyGameSettings(
-                                    "{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}",
+                                    "{graphics:{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}}",
                                     "balanced graphics selected"
                             );
                             break;
