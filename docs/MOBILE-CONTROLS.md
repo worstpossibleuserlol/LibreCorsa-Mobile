@@ -22,9 +22,20 @@ the Android client in `android/` opens the official `https://librecorsa.org/play
 
 the wrapper dispatches a window blur event before pausing its WebView so held touch inputs are released when Android backgrounds the app. it does not inject substitute steering or pedal values.
 
-## acceptance checks
+the Android URL allowlist is covered by JVM tests: the official host and its subdomains are accepted, case-insensitively, while lookalike and suffix-attack hostnames are rejected.
 
-- [ ] Android build workflow succeeds and produces `app-debug.apk`.
+## automated checks (no APK)
+
+GitHub Actions runs the following without assembling or uploading an APK:
+
+```sh
+gradle --no-daemon -p android :app:testDebugUnitTest :app:lintDebug :app:compileDebugJavaWithJavac
+```
+
+the checks validate Android Java compilation, Android lint and the host-policy unit tests. passing these checks does not prove real-device touch or WebGL behavior.
+
+## device acceptance checks
+
 - [ ] On a coarse-pointer Android device with touch mode set to `auto`, the touch HUD appears during a drive.
 - [ ] Steering, throttle and brake affect the actual simulator inputs, not just HUD animation.
 - [ ] Steering + throttle, steering + brake, and throttle + brake work simultaneously.
@@ -37,4 +48,4 @@ the wrapper dispatches a window blur event before pausing its WebView so held to
 
 ## current status
 
-the repository now contains an Android WebView client and an automated debug-APK workflow. the touch input/physics path is supplied by the hosted upstream website, not bundled from the submodule. no APK build or real-device control test is claimed yet. graphics work remains queued until the Android control checks are complete.
+the repository contains an Android WebView client, URL-policy unit tests and an automated validation workflow. the touch input/physics path is supplied by the hosted upstream website, not bundled from the submodule. no APK build or real-device control test is claimed yet. graphics work remains queued until the device acceptance checks are complete.
