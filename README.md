@@ -8,7 +8,7 @@ an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
 - canonical upstream: https://github.com/librecorsa/librecorsa
 - working engine fork: https://github.com/worstpossibleuserlol/librecorsa
-- pinned engine revision: `61fcb99c5764192e5d59a3a0afd8126c5ca5311d` (branch `mobile-photoreal-overhaul`)
+- pinned engine revision: `dd646b6361fd9db23bccbedb465eb36338efd297` (branch `mobile-photoreal-overhaul`)
 - engine PR: https://github.com/worstpossibleuserlol/librecorsa/pull/1
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
@@ -21,7 +21,7 @@ the native wrapper lives in `android/` and opens a bundled landscape driver hub 
 
 **network required:** the hosted website supplies the actual game and controls. the pinned submodule is not compiled into the app, and the deployed website may differ from the pinned source revision.
 
-see [android/README.md](android/README.md) for setup and limitations. CI runs the mobile-hub JavaScript smoke test, JVM unit tests, Android lint, Java compilation, and a debug APK assembly/upload.
+see [android/README.md](android/README.md) for setup and limitations. CI runs the mobile-hub JavaScript/settings-profile smoke test, JVM unit tests, Android lint, Java compilation, and debug APK assembly/upload. The debug APK is unsigned and uses the official hosted game runtime.
 
 ## clone
 
@@ -57,6 +57,6 @@ The latest recorded Android CI run assembled and uploaded a debug APK after JVM 
 
 ## photorealistic overhaul
 
-The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`. The engine batch preserves the existing Medium touch-device default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds cast-aluminium PBR textures. Blender CI now exports the GLB and renders a front/rear comparison; the corrected preview places the radiator behind the front fascia. The fork PR remains open for review.
+The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`. The engine batch preserves the existing Medium touch-device default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, adds cast-aluminium PBR textures and upgrades the LC-GT3 tyre PBR maps to 1024px with 128-segment tyre geometry. Blender CI now exports the GLB and renders a front/rear comparison; the corrected preview places the radiator behind the front fascia. The fork PR remains open for review.
 
 **Important:** the Android app still loads `https://librecorsa.org/play`. The fork is not deployed to staging or production, so its changes are not visible in the live Android game. The generated GLB is a CI review artifact; it has not replaced the separately hosted production car asset.
