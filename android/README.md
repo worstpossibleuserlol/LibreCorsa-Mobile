@@ -6,7 +6,7 @@ the Android app is a landscape, hardware-accelerated WebView client. it first di
 
 The **High Fidelity + Full Realism** action updates the simulator's existing `bugesera.settings.v1` record before navigating to `/play`: High graphics, 110% render scale, driver body, sharpening, road-detail blur, all visible cars, live mirrors and Full simulation realism. Automatic quality remains enabled as a sustained-load safety fallback.
 
-This is still an online client: the actual simulator is served from `https://librecorsa.org/play`. the source under `engine/librecorsa/` is now a project-owned fork pinned at `7290fa8f6a268028c56494bdff86cd6c154eb2b6`. it is retained for development and audit, but the app does **not** bundle or locally host that Next.js simulator. the fork's current changes are not running in the Android app until a staging deployment is built and the WebView target is switched. a network connection is required, and the website can change independently of the pinned source revision.
+This is still an online client: the actual simulator is served from `https://librecorsa.org/play`. the source under `engine/librecorsa/` is now a project-owned fork pinned at `f807c7b5a4cc3aed3a5f601b926ca308ecba745c`. it is retained for development and audit, but the app does **not** bundle or locally host that Next.js simulator. the fork's current changes are not running in the Android app until a staging deployment is built and the WebView target is switched. a network connection is required, and the website can change independently of the pinned source revision.
 
 ## driving controls
 

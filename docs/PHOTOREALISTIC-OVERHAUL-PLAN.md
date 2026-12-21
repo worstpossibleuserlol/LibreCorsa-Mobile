@@ -18,7 +18,7 @@ The target is a demanding, visually rich racing simulator with realistic cars, c
 
 ## Architecture and deployment status
 
-The Android app is an online WebView client and still loads `https://librecorsa.org/play`. The writable engine fork now exists at `https://github.com/worstpossibleuserlol/librecorsa`; `engine/librecorsa` is pinned to `7290fa8f6a268028c56494bdff86cd6c154eb2b6` on `mobile-photoreal-overhaul`.
+The Android app is an online WebView client and still loads `https://librecorsa.org/play`. The writable engine fork now exists at `https://github.com/worstpossibleuserlol/librecorsa`; `engine/librecorsa` is pinned to `f807c7b5a4cc3aed3a5f601b926ca308ecba745c` on `mobile-photoreal-overhaul`.
 
 The first engine-source batch is committed and proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). It changes the mobile graphics defaults and integrates the detailed LC-GT3 cockpit, static engine/cooling geometry and a cast-aluminium PBR material pipeline into the reference-car build scripts.
 
@@ -145,7 +145,7 @@ Do not mark a whole category complete because one subsystem file exists. Do not 
 
 ## Current implementation checkpoint — first connected engine batch
 
-Fork commit: `7290fa8f6a268028c56494bdff86cd6c154eb2b6`.
+Fork commit: `f807c7b5a4cc3aed3a5f601b926ca308ecba745c`.
 
 Implemented in source:
 - high-fidelity mobile graphics defaults (High, 110% render scale, driver body, sharpening, road-detail blur, mirrors and all visible opponents; adaptive governor still enabled with a native-resolution floor);
