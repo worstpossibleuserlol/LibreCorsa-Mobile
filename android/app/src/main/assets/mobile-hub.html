@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#08090d">
   <title>LibreCorsa Mobile · Driver Hub</title>
   <style>
-    :root{color-scheme:dark;--ink:#08090d;--panel:rgba(10,12,17,.78);--line:rgba(255,255,255,.16);--chalk:#f7f8fa;--muted:#bec4cf;--volt:#ccff00;--cyan:#00e5ff;--red:#ff3b4d}
+    :root{color-scheme:dark;--ink:#08090d;--panel:rgba(10,12,17,.78);--line:rgba(255,255,255,.16);--chalk:#f7f8fa;--muted:#bec4cf;--volt:#ff7836;--cyan:#79e3d3;--red:#ff3b4d}
     *{box-sizing:border-box}
     html,body{width:100%;min-height:100%;margin:0;background:var(--ink);color:var(--chalk)}
-    body{min-height:100dvh;overflow-x:hidden;font-family:Arial,Roboto,system-ui,sans-serif;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+    body{min-height:100dvh;overflow-x:hidden;font-family:"Roboto Condensed","Arial Narrow",Arial,Roboto,system-ui,sans-serif;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
     body:before{content:"";position:fixed;z-index:0;inset:0;background:
       linear-gradient(90deg,rgba(4,6,10,.97) 0%,rgba(4,6,10,.83) 34%,rgba(4,6,10,.28) 73%,rgba(4,6,10,.54) 100%),
       linear-gradient(0deg,rgba(4,6,10,.96) 0%,transparent 48%,rgba(4,6,10,.32) 100%),
@@ -24,7 +24,7 @@
     .nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,34px)}
     .nav a{padding:10px 0;color:#cbd0d8;font-size:10px;font-weight:900;letter-spacing:.17em;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
     .nav a:hover,.nav a:focus-visible,.nav a.active{color:white;border-color:var(--volt);outline:none}
-    .top-meta{color:#d9dde4;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}.top-meta b{color:var(--volt)}
+    body[data-ui-theme="classic"]{--volt:#ccff00;--cyan:#00e5ff}\n    .top-meta{color:#d9dde4;font-size:9px;font-weight:800;letter-spacing:.16em;white-space:nowrap}.top-meta b{color:var(--volt)}
     main{flex:1;display:flex;align-items:center;min-height:360px;padding:32px 0 24px}
     .hero{width:min(690px,67vw)}
     .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:var(--volt);font-size:10px;font-weight:900;letter-spacing:.3em}
@@ -66,14 +66,14 @@
     </header>
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="eyebrow">MOTORSPORT · UNFILTERED</div>
-        <h1 id="hero-title">OWN THE<br><span>APEX.</span></h1>
-        <p class="lede">A serious driving simulator built around high-frequency vehicle physics, detailed race cars and demanding circuits. Pick your machine, choose a track and get on the line.</p>
-        <div class="actions"><a class="action primary" data-start-drive href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button></div>
+        <div class="eyebrow">OPEN ROAD · MOTORSPORT FESTIVAL</div>
+        <h1 id="hero-title">CHASE THE<br><span>OPEN ROAD.</span></h1>
+        <p class="lede">A road-trip spirit with serious simulator physics. Take a car from the garage, pick a circuit, and get out on the road with detailed vehicles, changing weather and demanding handling.</p>
+        <div class="actions"><a class="action primary" data-start-drive href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button><button class="action" id="festival-theme" type="button" aria-pressed="true">FESTIVAL UI · ON</button></div>
         <div id="notice" role="status" aria-live="polite"></div>
       </section>
       <aside class="side-readout" aria-label="Simulator specifications">
-        <h2>TARGET PROFILE</h2><div class="metric"><span>PHYSICS STEP</span><b>500 HZ</b></div><div class="metric"><span>TYRE MODEL</span><b class="accent">FULL</b></div><div class="metric"><span>VISUAL PRESET</span><b class="accent">HIGH</b></div><div class="metric"><span>RENDER SCALE</span><b>110%</b></div>
+        <h2>FESTIVAL PROFILE</h2><div class="metric"><span>PHYSICS STEP</span><b>500 HZ</b></div><div class="metric"><span>TYRE MODEL</span><b class="accent">FULL</b></div><div class="metric"><span>VISUAL PRESET</span><b class="accent">HIGH</b></div><div class="metric"><span>RENDER SCALE</span><b>110%</b></div>
       </aside>
     </main>
     <section class="deck" aria-label="Game sections">
@@ -87,8 +87,34 @@
     (function(){
       "use strict";
       const SETTINGS_KEY="bugesera.settings.v1";
+      const THEME_KEY="bugesera.mobile.ui.theme";
       const button=document.getElementById("high-fidelity");
+      const themeButton=document.getElementById("festival-theme");
       const notice=document.getElementById("notice");
+      let currentTheme="festival";
+
+      function applyTheme(theme,persist){
+        currentTheme=theme==="classic"?"classic":"festival";
+        document.body.dataset.uiTheme=currentTheme;
+        themeButton.setAttribute("aria-pressed",String(currentTheme==="festival"));
+        themeButton.textContent=currentTheme==="festival"?"FESTIVAL UI · ON":"FESTIVAL UI";
+        if(persist){
+          try{window.localStorage.setItem(THEME_KEY,currentTheme);}catch(error){
+            notice.textContent="Theme changed for this session, but could not be saved on this device.";
+          }
+        }
+      }
+
+      try{
+        const savedTheme=window.localStorage.getItem(THEME_KEY);
+        applyTheme(savedTheme==="classic"?"classic":"festival",savedTheme===null);
+      }catch(error){
+        applyTheme("festival",false);
+      }
+
+      themeButton.addEventListener("click",function(){
+        applyTheme(currentTheme==="festival"?"classic":"festival",true);
+      });
 
       function applyHighFidelityProfile(){
         try{
