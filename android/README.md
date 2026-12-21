@@ -20,6 +20,16 @@ the official web runtime already contains its touch-control path:
 
 the Android wrapper preserves the upstream touch UI rather than injecting a second input system. its `onPause` handler sends a browser `blur` event before pausing WebView rendering, allowing the upstream pointer lifecycle to release active holds.
 
+## native quick menu
+
+press the Android Back action at the top-level game page to open the native quick menu. it exposes:
+
+- **Graphics profile:** fixed High (automatic step-down off), High with adaptive quality, or Medium mobile-balanced.
+- **First-person camera:** save Cockpit, Dash or Chase as the default driving camera.
+- **About:** keeps the required linked upstream attribution.
+
+these actions merge only the chosen fields into the upstream `bugesera.settings.v1` localStorage object, preserve other saved settings, and reload the game so its normal settings parser applies them. the Ultra/WebGPU preset is intentionally not offered from the phone menu because upstream reserves it for supported desktop browsers. the fixed High option may reduce frame rate or increase heat on some devices; the player chooses it knowingly.
+
 ## build a debug APK
 
 requirements:
