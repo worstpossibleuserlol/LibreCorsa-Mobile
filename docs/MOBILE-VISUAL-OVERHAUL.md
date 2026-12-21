@@ -23,9 +23,9 @@ Automatic quality stays on intentionally: it can reduce visual effects if the ph
 
 ## What is not changed yet
 
-The simulator is still loaded from `https://librecorsa.org/play`; the Android app's submodule now points to the writable project fork at `worstpossibleuserlol/librecorsa`, pinned to `e119df87f6d80a6d8cff09d1bba0caaa9edd0546`. The fork adds an actual High-fidelity touch-device settings default and connects the detailed LC-GT3 cockpit, static engine/cooling geometry and new cast-aluminium PBR maps to the reference-car GLB build pipeline. The engine changes are in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1).
+The simulator is still loaded from `https://librecorsa.org/play`; the Android app's submodule now points to the writable project fork at `worstpossibleuserlol/librecorsa`, pinned to `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`. The engine preserves the upstream Medium touch-device default. It connects the detailed LC-GT3 cockpit, static engine/cooling geometry and new cast-aluminium PBR maps to the reference-car GLB build pipeline. The engine changes are in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1).
 
-The fork is not deployed yet. The currently running hosted simulator still serves the official site's runtime, not this fork. The new GLB generator has not yet been executed with Blender or visually reviewed, and the separately hosted production car/circuit packages have not been replaced.
+The fork is not deployed yet. The currently running hosted simulator still serves the official site's runtime, not this fork. Blender CI now builds the reference-car GLB and renders front/rear comparisons. Visual review found and fixed a radiator initially placed ahead of the front fascia; the corrected render shows the nose grille unobstructed. The generated GLB is only a review artifact; the separately hosted production car/circuit packages have not been replaced.
 
 The upstream engine already contains a substantial rendering and simulation stack (PBR materials, soft sun and contact shadows, car reflections, screen-space ambient occlusion, wet-road rendering, rain effects, a 500 Hz vehicle model, hardpoint suspension, dynamic aerodynamics and thermal tyre simulation). A true engine overhaul must modify a writable fork of that source and audit each hosted asset's separate license before bundling or deploying it.
 
@@ -52,18 +52,18 @@ The audit also confirmed mobile-specific limits: the phone car-body texture budg
 
 ## Next actual engine work
 
-A writable engine fork plus a staging deployment is the prerequisite for real renderer/model/physics commits to reach the running game. The immediate content target is one fully audited reference car (exterior, cockpit, wheels, underbody and engine bay where applicable) plus one complete circuit, with before/after visual captures, GPU/memory profiling and physics regression checks. The full phase gates are documented in the implementation plan.
+A writable engine fork plus a controlled staging deployment is the prerequisite for engine commits to reach the running game. The immediate content target is one fully audited reference car (exterior, cockpit, wheels, underbody and engine bay where applicable) plus one complete circuit, with before/after visual captures, GPU/memory profiling and physics regression checks. The full phase gates are documented in the implementation plan.
 
-**Not completed:** the 1,000 requirements have not all been implemented. The initial engine fork, detailed LC-GT3 cockpit/engine-bay source and cast-aluminium PBR generator are now committed, but the generated GLB has not been built or visually reviewed. A complete new circuit pack, broader renderer/shader overhaul, physics recalibration and Android device test are still outstanding.
+**Not completed:** the 1,000 requirements have not all been implemented. The initial engine fork, detailed LC-GT3 cockpit/engine-bay source, cast-aluminium PBR generator and Blender GLB/render pipeline are committed and the generated preview has been visually reviewed. A complete new circuit pack, broader renderer/shader overhaul, physics recalibration, deployment to a staging runtime and Android device test are still outstanding.
 
 
 ## Engine-source batch now committed
 
-The first connected engine batch is committed at `e119df87f6d80a6d8cff09d1bba0caaa9edd0546`:
+The connected engine batch is committed at `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`:
 
-- new mobile default settings in `src/lib/settings/player-settings.ts`, guarded by regression checks in `scripts/verify/verify-adaptive-quality.ts`;
+- the existing Medium touch-device graphics default is preserved; the Android hub's High Fidelity profile remains an explicit user-selected setting;
 - detailed LC-GT3 cockpit and steering wheel wired into `scripts/cars/build_lc_gt3_body.py`;
 - original static front-mid engine/cooling assembly in `scripts/cars/lc_gt3_v2/lc_gt3_engine_bay.py`;
 - generated cast-aluminium PBR colour, normal and ORM maps through `make_lc_gt3_textures.py` and `lc_gt3_materials.py`.
 
-The renderer governor remains enabled and physics code/parameters were not changed. No Blender GLB build, in-game visual review, Android device profiling, or staging deployment is claimed. This is the first implemented vertical slice, not the completed 1,000-feature overhaul.
+The renderer governor remains enabled and physics code/parameters were not changed. The Blender GLB build and external front/rear concept render have passed; the model has not yet been loaded into the hosted game. Android device profiling and staging deployment remain outstanding. This is the first implemented vertical slice, not the completed 1,000-feature overhaul.
