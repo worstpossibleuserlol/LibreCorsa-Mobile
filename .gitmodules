@@ -1,0 +1,3 @@
+[submodule "engine/librecorsa"]
+	path = engine/librecorsa
+	url = https://github.com/librecorsa/librecorsa.git
