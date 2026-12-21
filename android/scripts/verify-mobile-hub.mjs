@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 
 const html = readFileSync(new URL("../app/src/main/assets/mobile-hub.html", import.meta.url), "utf8");
-const scriptMatch = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+const scriptStart = html.indexOf("<script>");
+const scriptEnd = html.indexOf("</script>", scriptStart + 8);
 
-assert.ok(scriptMatch, "mobile hub must contain its controller script");
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, "mobile hub must contain its controller script");
 assert.ok(html.includes('id="festival-theme"'), "mobile hub must expose the festival theme switch");
 assert.ok(html.includes('id="high-fidelity"'), "mobile hub must retain the high-fidelity profile switch");
 assert.ok(html.includes('id="mobile-controls"'), "mobile hub must expose cockpit and mobile control settings");
@@ -14,10 +15,10 @@ assert.ok(html.includes('href="/cars"') && html.includes('href="/circuits"'), "g
 assert.ok(html.includes("bugesera.mobile.ui.theme"), "mobile hub must share the simulator's theme preference key");
 assert.ok(html.includes("bugesera.settings.v1"), "mobile hub must keep the existing simulator settings key");
 
-const inlineScript = scriptMatch[1];
+const inlineScript = html.slice(scriptStart + 8, scriptEnd);
 new Script(inlineScript, { filename: "mobile-hub-inline.js" });
 assert.ok(inlineScript.includes('themeButton.addEventListener("click"'), "theme switch must be interactive");
-assert.ok(inlineScript.includes('window.localStorage.setItem(THEME_KEY,currentTheme)'), "theme choice must persist");
+assert.ok(inlineScript.includes("window.localStorage.setItem(THEME_KEY,currentTheme)"), "theme choice must persist");
 
 const handlers = new Map();
 const attributes = new Map();
