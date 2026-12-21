@@ -302,33 +302,37 @@ public final class MainActivity extends Activity {
     private void showGraphicsDialog() {
         final String[] profiles = {
                 "high fidelity — fixed high preset",
-                "balanced — medium with adaptive quality",
-                "default mobile — medium with adaptive quality"
+                "high — adaptive quality enabled",
+                "mobile balanced — medium with adaptive quality"
         };
         new AlertDialog.Builder(this)
                 .setTitle("graphics profile")
                 .setItems(profiles, (dialog, which) -> {
-                    switch (which) {
-                        case 0:
-                            applyGameSettings(
-                                    "{graphics:{quality:'high',autoQuality:false,renderScale:1,sharpen:true,maxVisibleCars:'auto'}}",
-                                    "high fidelity selected"
-                            );
-                            break;
-                        case 1:
-                            applyGameSettings(
-                                    "{graphics:{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}}",
-                                    "balanced graphics selected"
-                            );
-                            break;
-                        case 2:
-                            applyGameSettings(
-                                    "{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}",
-                                    "default mobile graphics selected"
-                            );
-                            break;
-                        default:
-                            dialog.dismiss();
+                    try {
+                        switch (which) {
+                            case 0:
+                                applyGameSettings(
+                                        GameSettingsScript.graphicsPreset("high-fixed"),
+                                        "high fidelity selected"
+                                );
+                                break;
+                            case 1:
+                                applyGameSettings(
+                                        GameSettingsScript.graphicsPreset("high-adaptive"),
+                                        "high graphics with adaptive quality selected"
+                                );
+                                break;
+                            case 2:
+                                applyGameSettings(
+                                        GameSettingsScript.graphicsPreset("mobile-balanced"),
+                                        "mobile balanced graphics selected"
+                                );
+                                break;
+                            default:
+                                dialog.dismiss();
+                        }
+                    } catch (IllegalArgumentException error) {
+                        Toast.makeText(this, "unsupported graphics profile", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton("cancel", null)
@@ -346,13 +350,13 @@ public final class MainActivity extends Activity {
                 .setItems(cameras, (dialog, which) -> {
                     switch (which) {
                         case 0:
-                            applyGameSettings("{camera:'cockpit'}", "cockpit camera selected");
+                            applyGameSettings(GameSettingsScript.camera("cockpit"), "cockpit camera selected");
                             break;
                         case 1:
-                            applyGameSettings("{camera:'dash'}", "dash camera selected");
+                            applyGameSettings(GameSettingsScript.camera("dash"), "dash camera selected");
                             break;
                         case 2:
-                            applyGameSettings("{camera:'chase'}", "chase camera selected");
+                            applyGameSettings(GameSettingsScript.camera("chase"), "chase camera selected");
                             break;
                         default:
                             dialog.dismiss();
@@ -362,34 +366,12 @@ public final class MainActivity extends Activity {
                 .show();
     }
 
-    /**
-     * Apply a small, fixed JavaScript object literal to the documented upstream settings object.
-     * Only constants authored in this class are passed here; user text is never interpolated into JavaScript.
-     */
-    private void applyGameSettings(String patch, String successMessage) {
+    /** Apply a script generated only from the supported, fixed game-setting presets. */
+    private void applyGameSettings(String script, String successMessage) {
         if (webView == null || !isOnGameOrigin()) {
             Toast.makeText(this, "open the simulator before changing game settings", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        String script =
-                "(function(){"
-                        + "try{"
-                        + "const key='bugesera.settings.v1';"
-                        + "const raw=window.localStorage.getItem(key);"
-                        + "let settings={};"
-                        + "if(raw){settings=JSON.parse(raw);"
-                        + "if(!settings||typeof settings!=='object'||Array.isArray(settings))return false;}"
-                        + "const patch=" + patch + ";"
-                        + "if(Object.prototype.hasOwnProperty.call(patch,'graphics')){"
-                        + "settings.graphics=Object.assign({},settings.graphics||{},patch.graphics);"
-                        + "}"
-                        + "if(Object.prototype.hasOwnProperty.call(patch,'camera')){settings.camera=patch.camera;}"
-                        + "window.localStorage.setItem(key,JSON.stringify(settings));"
-                        + "window.localStorage.setItem('bugesera.auto_quality_on_v2','1');"
-                        + "return true;"
-                        + "}catch(error){return false;}"
-                        + "})()";
 
         webView.evaluateJavascript(script, value -> {
             if ("true".equals(value)) {
