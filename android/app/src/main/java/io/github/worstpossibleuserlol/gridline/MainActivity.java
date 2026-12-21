@@ -30,7 +30,6 @@ import android.widget.Toast;
 
 public final class MainActivity extends Activity {
     private static final String GAME_URL = "https://librecorsa.org/play";
-    private static final String GAME_HOST = "librecorsa.org";
     private static final String SAVED_WEB_STATE = "gridline.web_state";
 
     private FrameLayout root;
@@ -156,14 +155,13 @@ public final class MainActivity extends Activity {
                     WebResourceRequest request
             ) {
                 Uri uri = request.getUrl();
-                String host = uri.getHost();
                 String scheme = uri.getScheme();
 
                 if ("about".equalsIgnoreCase(scheme)) {
                     return false;
                 }
 
-                if (isGameHost(host)) {
+                if (GameHostPolicy.isAllowedHost(uri.getHost())) {
                     if ("https".equalsIgnoreCase(scheme)) {
                         return false;
                     }
@@ -227,12 +225,6 @@ public final class MainActivity extends Activity {
                 }
             }
         });
-    }
-
-    private boolean isGameHost(String host) {
-        return host != null
-                && (GAME_HOST.equalsIgnoreCase(host)
-                || host.toLowerCase().endsWith("." + GAME_HOST));
     }
 
     private void openExternal(Uri uri) {
@@ -309,7 +301,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onPause() {
         if (webView != null) {
-            // Release all held touch controls before Android backgrounds the page.
+            // The upstream touch HUD listens for window blur and releases held pointer inputs.
             webView.evaluateJavascript(
                     "window.dispatchEvent(new Event('blur'));",
                     null

@@ -1,8 +1,8 @@
 # LibreCorsa Mobile
 
-an android-focused adaptation of the open-source LibreCorsa racing simulator.
+an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
-> **integration status:** the pinned engine source remains a git submodule. an initial android client now exists, but it is an **online WebView wrapper** around the official hosted simulator; it is not an offline bundle or native port.
+> **integration status:** the pinned engine source remains a git submodule. an initial Android client exists as an **online WebView wrapper** around the official hosted simulator; it is not an offline bundle or native port.
 
 ## upstream engine
 
@@ -11,15 +11,15 @@ an android-focused adaptation of the open-source LibreCorsa racing simulator.
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
 
-the upstream project includes a complete touch-input path in its web runtime. the default mobile layout uses analogue slider steering and separate throttle/brake pedals, and its touch mode defaults to automatic detection on coarse-pointer devices. the android client loads that same simulator and preserves its existing input-to-physics connection.
+the upstream project already has touch steering, separate throttle/brake pedals, configurable control layouts and multi-touch pointer handling. the Android wrapper loads that same simulator so there is only one input-to-physics path.
 
-## android client
+## Android client
 
-the native wrapper lives in `android/` and launches `https://librecorsa.org/play` in a hardware-accelerated landscape WebView. it enables the web features needed by the simulator, keeps local web storage/cookies for player settings, releases held touch input when the app backgrounds, and sends external https links to the browser.
+the native wrapper lives in `android/` and launches `https://librecorsa.org/play` in a hardware-accelerated landscape WebView. it enables the web features needed by the simulator, keeps local web storage/cookies for player settings, and dispatches a blur event when the app backgrounds so upstream touch controls can release held inputs.
 
-**network required:** the hosted site supplies the actual game and controls. the pinned submodule is not compiled into the APK, and the deployed website may differ from the pinned source revision.
+**network required:** the hosted website supplies the actual game and controls. the pinned submodule is not compiled into the app, and the deployed website may differ from the pinned source revision.
 
-see [android/README.md](android/README.md) for build instructions and limitations. the Android debug APK is built by [the Android workflow](.github/workflows/android.yml).
+see [android/README.md](android/README.md) for setup and limitations. automated checks run JVM unit tests, Android lint and Java compilation. they deliberately do not assemble an APK yet.
 
 ## clone
 
@@ -38,14 +38,14 @@ git submodule update --init --recursive
 
 - `engine/librecorsa/` — upstream simulator source, pinned to a known commit
 - `android/` — online Android WebView client
-- `docs/UPSTREAM-INTEGRATION.md` — integration architecture, Android constraints and license obligations
-- `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile test checklist
+- `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
+- `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
 - `LICENSES/LibreCorsa-LICENSE` — upstream AGPL license text
 
 ## required notices
 
-the player-facing Android app is named **Gridline Mobile** to distinguish it from the official LibreCorsa app. its about dialog keeps a linked **Powered by LibreCorsa** notice. preserve upstream copyright, license, credits and trademark requirements in any future redistribution. see [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
+the Android client is named **Gridline Mobile** to distinguish it from the official LibreCorsa app. its About dialog keeps a linked **Powered by LibreCorsa** notice. preserve upstream copyright, license, credits and trademark requirements in any future redistribution. see [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
 
 ## verification status
 
-the Android project and CI build workflow are committed. an APK is **not** claimed as built or device-tested until the workflow succeeds and the app is exercised on real Android hardware.
+CI checks source compilation, unit tests and Android lint. no APK build or real-device touch test is claimed until those are explicitly run.
