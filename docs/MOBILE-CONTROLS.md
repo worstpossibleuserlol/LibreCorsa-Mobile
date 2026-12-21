@@ -1,42 +1,40 @@
-# Mobile controls audit
+# mobile controls integration
 
-## Existing upstream implementation
+## upstream controls verified
 
-The pinned LibreCorsa revision already contains a complete touch-input path. Do not replace it with a parallel control layer.
+the pinned LibreCorsa revision already contains the touch-input path. do not replace it with a parallel control layer.
 
-Verified upstream files at `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`:
+verified upstream files at `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`:
 
-- `src/components/hud/TouchControls.tsx` — on-screen driving HUD and pointer/multi-touch handling.
-- `src/lib/input/touch-input.ts` — shared per-frame input state consumed by the simulation.
-- `src/lib/input/touch-layout.ts` — safe-area-aware placement and sizing calculations.
+- `src/components/hud/TouchControls.tsx` — driving HUD, pointer capture, multi-touch handling and lost-lift protection.
+- `src/lib/input/touch-input.ts` — shared per-frame state consumed by the simulation.
+- `src/lib/input/touch-layout.ts` — safe-area-aware control placement and sizing.
 - `src/lib/input/tilt-steer.ts` — device-orientation steering calculations.
 - `src/lib/touch-ui.ts` — short-landscape touch layout detection.
-- `src/components/LibreCorsaSimulator.tsx` — simulator integration imports the touch input and touch-device detection.
+- `src/components/LibreCorsaSimulator.tsx` — selects touch mode automatically when the device reports a coarse pointer and the saved setting is `auto`.
+- `src/components/F1TelemetryHud.tsx` — mounts `TouchControls` in the live HUD when touch controls are enabled.
 
-The touch HUD supports analogue steering, a virtual steering wheel, digital left/right steering, throttle and brake pedals/buttons, tilt steering, multi-touch holds, camera cycling, pause, and additional car/gearbox actions depending on the active vehicle and settings. The touch input module exposes live steering, throttle and brake values plus one-shot actions to the game loop.
+the default touch settings are `mode: "auto"` and `layout: "sliders"`. the slider layout gives the left thumb analogue steering and the right thumb separate throttle and brake pedals. the upstream component also supports virtual-wheel steering, digital steering buttons, tilt steering, shift actions, reverse/drive, boost/overtake and camera cycling where the current car supports them.
 
-## Mobile adaptation order
+## android client integration
 
-1. Keep the existing touch-input singleton and game-loop consumer as the source of truth.
-2. Verify the overlay is mounted during an actual drive on a coarse-pointer device.
-3. Verify simultaneous steering + throttle, steering + brake, and throttle + brake with separate pointer IDs.
-4. Verify pointer cancellation, app background/resume, orientation changes, safe-area insets, and control release when a finger leaves the screen.
-5. Verify tilt permission and fallback behavior; never require motion permission to use on-screen steering.
-6. Check control placement on narrow landscape phones and tablets, and preserve the existing touch-layout settings.
-7. Only after the above passes, add mobile-specific refinements or new control options.
+the Android client in `android/` opens the official `https://librecorsa.org/play` page as a top-level WebView. this avoids an embedded iframe, so the upstream official-site gate is not triggered. the WebView leaves the browser user-agent intact and enables JavaScript, DOM storage, hardware acceleration and landscape orientation; the upstream touch HUD remains the single source of driving input.
 
-## Acceptance checks
+the wrapper dispatches a window blur event before pausing its WebView so held touch inputs are released when Android backgrounds the app. it does not inject substitute steering or pedal values.
 
+## acceptance checks
+
+- [ ] Android build workflow succeeds and produces `app-debug.apk`.
+- [ ] On a coarse-pointer Android device with touch mode set to `auto`, the touch HUD appears during a drive.
 - [ ] Steering, throttle and brake affect the actual simulator inputs, not just HUD animation.
-- [ ] Multi-touch can hold two or more controls at once without one pointer releasing another.
-- [ ] Every control returns to neutral after pointer-up, pointer-cancel, focus loss or app pause.
-- [ ] No control overlaps the speed/telemetry HUD, notch or system gesture area.
-- [ ] Touch targets remain usable at phone landscape dimensions.
-- [ ] Camera and pause actions remain reachable while driving.
-- [ ] Keyboard, gamepad and wheel input still work after touch changes.
-- [ ] Run upstream typecheck, verification suite and UI checks after source changes.
+- [ ] Steering + throttle, steering + brake, and throttle + brake work simultaneously.
+- [ ] Pointer-up, pointer-cancel and app background/resume return held controls to neutral.
+- [ ] Control placement respects landscape safe areas and avoids system gesture regions.
+- [ ] Camera, shifting and pause actions remain reachable while driving.
+- [ ] Tilt steering works where the browser exposes device orientation; touch steering remains usable without sensor access.
+- [ ] Keyboard, gamepad and wheel input remain unaffected in the upstream runtime.
 - [ ] Test on a real Android device and record device/GPU, Android version and results.
 
-## Current status
+## current status
 
-This repository currently links the upstream source as a submodule; it does not yet contain a separate Android app/runtime that mounts the simulator. The controls listed above are verified in the pinned upstream source, but they have **not** been built or tested as part of a LibreCorsa-Mobile APK. The next implementation step is to establish the mobile runtime/wrapper and then run the acceptance checks above before changing graphics settings.
+the repository now contains an Android WebView client and an automated debug-APK workflow. the touch input/physics path is supplied by the hosted upstream website, not bundled from the submodule. no APK build or real-device control test is claimed yet. graphics work remains queued until the Android control checks are complete.

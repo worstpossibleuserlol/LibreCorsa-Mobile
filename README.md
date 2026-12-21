@@ -1,40 +1,51 @@
 # LibreCorsa Mobile
 
-An Android-focused adaptation of the open-source LibreCorsa racing simulator.
+an android-focused adaptation of the open-source LibreCorsa racing simulator.
 
-> **Integration status:** upstream engine source is pinned as a Git submodule. Android-native integration and APK builds are not yet implemented or verified.
+> **integration status:** the pinned engine source remains a git submodule. an initial android client now exists, but it is an **online WebView wrapper** around the official hosted simulator; it is not an offline bundle or native port.
 
-## Upstream engine
+## upstream engine
 
-- Source: https://github.com/librecorsa/librecorsa
-- Pinned revision: `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`
-- Engine stack: TypeScript, Three.js, WebGL2 and browser APIs
-- License: AGPL-3.0-or-later, with upstream additional terms
+- source: https://github.com/librecorsa/librecorsa
+- pinned revision: `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`
+- engine stack: TypeScript, Three.js, WebGL2 and browser APIs
+- license: AGPL-3.0-or-later, with upstream additional terms
 
-The upstream project includes an Android Trusted Web Activity (TWA) wrapper. It launches the hosted game at `https://librecorsa.org/play`; it does **not** bundle the complete simulator engine as a native Android library. This repository links the actual upstream source and will adapt its web runtime for Android rather than pretending a native port already exists.
+the upstream project includes a complete touch-input path in its web runtime. the default mobile layout uses analogue slider steering and separate throttle/brake pedals, and its touch mode defaults to automatic detection on coarse-pointer devices. the android client loads that same simulator and preserves its existing input-to-physics connection.
 
-## Clone
+## android client
+
+the native wrapper lives in `android/` and launches `https://librecorsa.org/play` in a hardware-accelerated landscape WebView. it enables the web features needed by the simulator, keeps local web storage/cookies for player settings, releases held touch input when the app backgrounds, and sends external https links to the browser.
+
+**network required:** the hosted site supplies the actual game and controls. the pinned submodule is not compiled into the APK, and the deployed website may differ from the pinned source revision.
+
+see [android/README.md](android/README.md) for build instructions and limitations. the Android debug APK is built by [the Android workflow](.github/workflows/android.yml).
+
+## clone
 
 ```sh
 git clone --recurse-submodules https://github.com/worstpossibleuserlol/LibreCorsa-Mobile.git
 cd LibreCorsa-Mobile
 ```
 
-For an existing clone:
+for an existing clone:
 
 ```sh
 git submodule update --init --recursive
 ```
 
-## Layout
+## layout
 
 - `engine/librecorsa/` — upstream simulator source, pinned to a known commit
+- `android/` — online Android WebView client
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture, Android constraints and license obligations
-- `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and Android control acceptance checks
+- `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile test checklist
 - `LICENSES/LibreCorsa-LICENSE` — upstream AGPL license text
 
-## Required notices
+## required notices
 
-Preserve upstream copyright, license, credits and the **Powered by LibreCorsa** notice in the About/Credits/legal screen. The LibreCorsa name and logos are trademarks and are not granted by the code license. A player-facing fork must be renamed and follow the upstream trademark policy. See [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
+the player-facing Android app is named **Gridline Mobile** to distinguish it from the official LibreCorsa app. its about dialog keeps a linked **Powered by LibreCorsa** notice. preserve upstream copyright, license, credits and trademark requirements in any future redistribution. see [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
 
-No APK, Android runtime test, or native-engine integration is claimed by this source-linking commit.
+## verification status
+
+the Android project and CI build workflow are committed. an APK is **not** claimed as built or device-tested until the workflow succeeds and the app is exercised on real Android hardware.
