@@ -23,7 +23,7 @@ Automatic quality stays on intentionally: it can reduce visual effects if the ph
 
 ## What is not changed yet
 
-The simulator is still loaded from `https://librecorsa.org/play`; the Android app's submodule now points to the writable project fork at `worstpossibleuserlol/librecorsa`, pinned to `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`. The fork adds an actual High-fidelity touch-device settings default and connects the detailed LC-GT3 cockpit, static engine/cooling geometry and new cast-aluminium PBR maps to the reference-car GLB build pipeline. The engine changes are in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1).
+The simulator is still loaded from `https://librecorsa.org/play`; the Android app's submodule now points to the writable project fork at `worstpossibleuserlol/librecorsa`, pinned to `7290fa8f6a268028c56494bdff86cd6c154eb2b6`. The fork adds an actual High-fidelity touch-device settings default and connects the detailed LC-GT3 cockpit, static engine/cooling geometry and new cast-aluminium PBR maps to the reference-car GLB build pipeline. The engine changes are in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1).
 
 The fork is not deployed yet. The currently running hosted simulator still serves the official site's runtime, not this fork. The new GLB generator has not yet been executed with Blender or visually reviewed, and the separately hosted production car/circuit packages have not been replaced.
 
@@ -59,7 +59,7 @@ A writable engine fork plus a staging deployment is the prerequisite for real re
 
 ## Engine-source batch now committed
 
-The first connected engine batch is committed at `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`:
+The first connected engine batch is committed at `7290fa8f6a268028c56494bdff86cd6c154eb2b6`:
 
 - new mobile default settings in `src/lib/settings/player-settings.ts`, guarded by regression checks in `scripts/verify/verify-adaptive-quality.ts`;
 - detailed LC-GT3 cockpit and steering wheel wired into `scripts/cars/build_lc_gt3_body.py`;

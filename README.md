@@ -8,7 +8,7 @@ an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
 - canonical upstream: https://github.com/librecorsa/librecorsa
 - working engine fork: https://github.com/worstpossibleuserlol/librecorsa
-- pinned engine revision: `cfa9fb6e5eb18ad35bc970a68528e28f5e889974` (branch `mobile-photoreal-overhaul`)
+- pinned engine revision: `7290fa8f6a268028c56494bdff86cd6c154eb2b6` (branch `mobile-photoreal-overhaul`)
 - engine PR: https://github.com/worstpossibleuserlol/librecorsa/pull/1
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
@@ -57,6 +57,6 @@ CI checks source compilation, unit tests and Android lint. no APK build or real-
 
 ## photorealistic overhaul
 
-The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`. The first engine-source batch adds a High-fidelity mobile default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds a cast-aluminium PBR texture set. The fork PR is open for verification.
+The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `7290fa8f6a268028c56494bdff86cd6c154eb2b6`. The first engine-source batch adds a High-fidelity mobile default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds a cast-aluminium PBR texture set. The fork PR is open for verification.
 
 **Important:** the Android app still loads `https://librecorsa.org/play`. The fork has not been deployed to a staging site, the new reference-car GLB has not been built with Blender, and the changes are not yet visible in the live Android game.

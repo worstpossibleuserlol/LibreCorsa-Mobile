@@ -4,7 +4,7 @@
 
 The canonical simulator is [librecorsa/librecorsa](https://github.com/librecorsa/librecorsa), a browser application built with TypeScript, React/Next.js and Three.js/WebGL2. Its simulation includes a 500 Hz fixed-step vehicle model, 6-DOF chassis dynamics, tyre thermal/wear modelling, suspension geometry, aerodynamics and weather.
 
-A writable project fork now lives at [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa). The Android repository's `engine/librecorsa` submodule is pinned to fork commit `cfa9fb6e5eb18ad35bc970a68528e28f5e889974` on `mobile-photoreal-overhaul`. The initial source changes are proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). Pinning the commit keeps the checkout reproducible; upstream changes do not silently enter the app.
+A writable project fork now lives at [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa). The Android repository's `engine/librecorsa` submodule is pinned to fork commit `7290fa8f6a268028c56494bdff86cd6c154eb2b6` on `mobile-photoreal-overhaul`. The initial source changes are proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). Pinning the commit keeps the checkout reproducible; upstream changes do not silently enter the app.
 
 
 ## Android runtime and deployment status
@@ -45,7 +45,7 @@ References:
 
 ## First fork implementation batch
 
-At fork commit `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`:
+At fork commit `7290fa8f6a268028c56494bdff86cd6c154eb2b6`:
 
 - The default touch-device graphics profile selects High, 110% render scale, driver body, sharpening, road-detail blur, live mirrors and all visible cars. The adaptive quality governor remains enabled with a 100% render-resolution floor; it may still step down other effects.
 - The reference LC-GT3 builder now imports the detailed cockpit/steering-wheel generator, adds an original static engine/cooling assembly, and passes those assets through the existing PBR material and UV exporter.
