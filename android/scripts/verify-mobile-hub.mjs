@@ -33,6 +33,7 @@ function control(id, href = "") {
   };
 }
 const elements = {
+  "notice": control("notice"),
   "high-fidelity": control("high-fidelity"),
   "mobile-controls": control("mobile-controls"),
   "festival-theme": control("festival-theme"),
