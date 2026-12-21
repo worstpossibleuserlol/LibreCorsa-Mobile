@@ -54,6 +54,9 @@ jobs:
           :app:lintDebug
           :app:compileDebugJavaWithJavac
 
+      - name: verify bundled mobile hub navigation and theme
+        run: node android/scripts/verify-mobile-hub.mjs
+
       - name: assemble debug APK
         run: gradle --no-daemon -p android :app:assembleDebug
 
