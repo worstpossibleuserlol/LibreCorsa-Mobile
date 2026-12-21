@@ -30,6 +30,7 @@ git submodule update --init --recursive
 
 - `engine/librecorsa/` — upstream simulator source, pinned to a known commit
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture, Android constraints and license obligations
+- `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and Android control acceptance checks
 - `LICENSES/LibreCorsa-LICENSE` — upstream AGPL license text
 
 ## Required notices
