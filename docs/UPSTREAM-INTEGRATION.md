@@ -47,7 +47,7 @@ References:
 
 At fork commit `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`:
 
-- The default touch-device graphics profile selects High, 110% render scale, driver body, sharpening, road-detail blur, live mirrors and all visible cars. The adaptive quality governor remains enabled with a 100% render-resolution floor; it may still step down other effects.
+- The existing default touch-device graphics profile remains Medium with sharpening. The Android hub's High Fidelity + Full Realism profile is a separate, explicit user-selected preset; the app still uses the upstream hosted runtime until a staging deployment is configured.
 - The reference LC-GT3 builder now imports the detailed cockpit/steering-wheel generator, adds an original static engine/cooling assembly, and passes those assets through the existing PBR material and UV exporter.
 - A tileable cast-aluminium base-colour, normal and ORM texture set is included.
 
