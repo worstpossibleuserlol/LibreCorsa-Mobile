@@ -15,7 +15,7 @@ the upstream project already has touch steering, separate throttle/brake pedals,
 
 ## Android client
 
-the native wrapper lives in `android/` and launches `https://librecorsa.org/play` in a hardware-accelerated landscape WebView. it enables the web features needed by the simulator, keeps local web storage/cookies for player settings, and dispatches a blur event when the app backgrounds so upstream touch controls can release held inputs.
+the native wrapper lives in `android/` and opens a bundled landscape driver hub in a hardware-accelerated WebView. the hub links to the live simulator, car catalogue and circuit browser, and offers a one-tap High graphics + Full realism profile using the simulator's own `bugesera.settings.v1` settings record. driving still takes place at `https://librecorsa.org/play`; the wrapper keeps local web storage/cookies and dispatches a blur event when the app backgrounds so upstream touch controls can release held inputs.
 
 **network required:** the hosted website supplies the actual game and controls. the pinned submodule is not compiled into the app, and the deployed website may differ from the pinned source revision.
 
@@ -37,9 +37,10 @@ git submodule update --init --recursive
 ## layout
 
 - `engine/librecorsa/` — upstream simulator source, pinned to a known commit
-- `android/` — online Android WebView client
+- `android/` — Android WebView client with a bundled driver hub and live online simulator
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
 - `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
+- `docs/MOBILE-VISUAL-OVERHAUL.md` — implemented driver-hub profile and remaining engine-overhaul work
 - `LICENSES/LibreCorsa-LICENSE` — upstream AGPL license text
 
 ## required notices

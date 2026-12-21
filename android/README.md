@@ -2,15 +2,15 @@
 
 ## current approach
 
-the Android app is a landscape, hardware-accelerated WebView client. it opens the official simulator at:
+the Android app is a landscape, hardware-accelerated WebView client. it first displays the bundled `src/main/assets/mobile-hub.html` driver hub, with a cinematic motorsport background and direct routes into the upstream car catalogue, circuit browser and simulator.
 
-- https://librecorsa.org/play
+The **High Fidelity + Full Realism** action updates the simulator's existing `bugesera.settings.v1` record before navigating to `/play`: High graphics, 110% render scale, driver body, sharpening, road-detail blur, all visible cars, live mirrors and Full simulation realism. Automatic quality remains enabled as a sustained-load safety fallback.
 
-this is intentionally a thin online client. the pinned source under `engine/librecorsa/` is retained for auditing and future adaptation, but the app does **not** bundle or locally host the Next.js simulator. a network connection is required, and the website can change independently of the pinned source revision.
+This is still an online client: the actual simulator is served from `https://librecorsa.org/play`. the pinned source under `engine/librecorsa/` is retained for auditing and future adaptation, but the app does **not** bundle or locally host the Next.js simulator. a network connection is required, and the website can change independently of the pinned source revision.
 
 ## driving controls
 
-the official web runtime already contains its touch-control path:
+the official web runtime remains responsible for driving controls and the physics simulation:
 
 - `src/components/hud/TouchControls.tsx` renders the touch HUD inside the live telemetry HUD.
 - `src/lib/input/touch-input.ts` exposes steering, throttle, brake and one-shot touch actions to the simulation.
@@ -46,4 +46,4 @@ the unit tests cover exact-host and subdomain matching, including lookalike-doma
 - external HTTPS links open in the device browser.
 - a real Android device test is still required for touch behaviour.
 
-the player-facing app name is **Gridline Mobile** to distinguish it from the official app. the About dialog retains the required linked **Powered by LibreCorsa** notice.
+The About dialog retains the required linked **Powered by LibreCorsa** notice.
