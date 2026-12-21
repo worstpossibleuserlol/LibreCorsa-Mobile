@@ -321,7 +321,7 @@ public final class MainActivity extends Activity {
         message.setPadding(dp(24), dp(18), dp(24), dp(8));
 
         new AlertDialog.Builder(this)
-                .setTitle("Gridline Mobile")
+                .setTitle("LibreCorsa Mobile")
                 .setView(message)
                 .setNegativeButton("exit", (dialog, which) -> finish())
                 .setPositiveButton("resume", (dialog, which) -> dialog.dismiss())

@@ -6,8 +6,10 @@ an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
 ## upstream engine
 
-- source: https://github.com/librecorsa/librecorsa
-- pinned revision: `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`
+- canonical upstream: https://github.com/librecorsa/librecorsa
+- working engine fork: https://github.com/worstpossibleuserlol/librecorsa
+- pinned engine revision: `cfa9fb6e5eb18ad35bc970a68528e28f5e889974` (branch `mobile-photoreal-overhaul`)
+- engine PR: https://github.com/worstpossibleuserlol/librecorsa/pull/1
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
 
@@ -36,7 +38,7 @@ git submodule update --init --recursive
 
 ## layout
 
-- `engine/librecorsa/` — upstream simulator source, pinned to a known commit
+- `engine/librecorsa/` — the project-owned engine fork, pinned to a reviewed commit
 - `android/` — Android WebView client with a bundled driver hub and live online simulator
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
 - `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
@@ -47,7 +49,7 @@ git submodule update --init --recursive
 
 ## required notices
 
-the Android client is named **Gridline Mobile** to distinguish it from the official LibreCorsa app. its About dialog keeps a linked **Powered by LibreCorsa** notice. preserve upstream copyright, license, credits and trademark requirements in any future redistribution. see [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
+**LibreCorsa Mobile** is an unofficial adaptation and is not endorsed by the upstream project. its About dialog keeps a linked **Powered by LibreCorsa** notice. preserve upstream copyright, license, credits and trademark requirements in any future redistribution. see [ADDITIONAL-TERMS.md](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md) and [TRADEMARK.md](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md).
 
 ## verification status
 
@@ -55,4 +57,6 @@ CI checks source compilation, unit tests and Android lint. no APK build or real-
 
 ## photorealistic overhaul
 
-The 1,000-item backlog and implementation sequence are now tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. The existing upstream engine already supplies substantial rendering and simulation systems; completing the overhaul requires a writable engine fork and a deployment the Android app actually loads. The current launcher/profile is not the completed engine overhaul.
+The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`. The first engine-source batch adds a High-fidelity mobile default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds a cast-aluminium PBR texture set. The fork PR is open for verification.
+
+**Important:** the Android app still loads `https://librecorsa.org/play`. The fork has not been deployed to a staging site, the new reference-car GLB has not been built with Blender, and the changes are not yet visible in the live Android game.

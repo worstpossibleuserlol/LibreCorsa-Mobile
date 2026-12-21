@@ -2,13 +2,16 @@
 
 ## What is being integrated
 
-The source at [librecorsa/librecorsa](https://github.com/librecorsa/librecorsa) is the actual simulator engine. Its current architecture is a browser application built with TypeScript, React/Next.js and Three.js/WebGL2. The simulation includes a 500 Hz fixed-step vehicle model, 6-DOF chassis dynamics, tyre thermal/wear modelling, suspension geometry, aerodynamics and weather.
+The canonical simulator is [librecorsa/librecorsa](https://github.com/librecorsa/librecorsa), a browser application built with TypeScript, React/Next.js and Three.js/WebGL2. Its simulation includes a 500 Hz fixed-step vehicle model, 6-DOF chassis dynamics, tyre thermal/wear modelling, suspension geometry, aerodynamics and weather.
 
-The source is linked at `engine/librecorsa` as a Git submodule pinned to commit `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`. Pinning makes builds reproducible and avoids silently tracking upstream changes.
+A writable project fork now lives at [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa). The Android repository's `engine/librecorsa` submodule is pinned to fork commit `cfa9fb6e5eb18ad35bc970a68528e28f5e889974` on `mobile-photoreal-overhaul`. The initial source changes are proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). Pinning the commit keeps the checkout reproducible; upstream changes do not silently enter the app.
 
-## Android reality check
 
-The upstream Android app is a Trusted Web Activity (TWA) wrapper. It opens the hosted `https://librecorsa.org/play` page in Chrome's fullscreen TWA mode (Android 7+; Chrome required). It is not a native Android port and does not currently bundle all hosted cars, tracks or game content.
+## Android runtime and deployment status
+
+LibreCorsa Mobile is currently a native Android WebView wrapper with a bundled driver hub. It still opens the official hosted `https://librecorsa.org/play` simulator. The app does not compile the TypeScript engine as a native library and does not currently bundle all hosted cars, tracks or game content.
+
+The engine fork is source-controlled and pinned, but no staging deployment is configured yet. Changes to `engine/librecorsa` are **not** visible in the Android app until the fork is built/deployed to a controlled HTTPS origin and the WebView target is changed to that verified deployment.
 
 A practical mobile adaptation should proceed in stages:
 
@@ -38,3 +41,14 @@ References:
 - [Upstream Android/download notes](https://github.com/librecorsa/librecorsa/blob/main/docs/DOWNLOADS.md)
 - [Additional terms](https://github.com/librecorsa/librecorsa/blob/main/ADDITIONAL-TERMS.md)
 - [Trademark policy](https://github.com/librecorsa/librecorsa/blob/main/TRADEMARK.md)
+
+
+## First fork implementation batch
+
+At fork commit `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`:
+
+- The default touch-device graphics profile selects High, 110% render scale, driver body, sharpening, road-detail blur, live mirrors and all visible cars. The adaptive quality governor remains enabled with a 100% render-resolution floor; it may still step down other effects.
+- The reference LC-GT3 builder now imports the detailed cockpit/steering-wheel generator, adds an original static engine/cooling assembly, and passes those assets through the existing PBR material and UV exporter.
+- A tileable cast-aluminium base-colour, normal and ORM texture set is included.
+
+This is an initial vertical slice, not completion of the 1,000-item backlog. The engine PR currently has no reported CI run. Blender GLB generation and visual review have not been performed. The engine bay is static under the bonnet; there is no openable hood, animated internals, or service simulation in this batch.

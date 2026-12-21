@@ -23,7 +23,9 @@ Automatic quality stays on intentionally: it can reduce visual effects if the ph
 
 ## What is not changed yet
 
-The simulator is still loaded from `https://librecorsa.org/play`; the pinned `engine/librecorsa` entry is a read-only submodule at `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`. This repository does not currently contain a writable engine fork or the separately hosted car/circuit packages. The launcher hub and graphics profile therefore do not modify the upstream renderer source, vehicle models, track textures, shader code, collision meshes or physics constants.
+The simulator is still loaded from `https://librecorsa.org/play`; the Android app's submodule now points to the writable project fork at `worstpossibleuserlol/librecorsa`, pinned to `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`. The fork adds an actual High-fidelity touch-device settings default and connects the detailed LC-GT3 cockpit, static engine/cooling geometry and new cast-aluminium PBR maps to the reference-car GLB build pipeline. The engine changes are in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1).
+
+The fork is not deployed yet. The currently running hosted simulator still serves the official site's runtime, not this fork. The new GLB generator has not yet been executed with Blender or visually reviewed, and the separately hosted production car/circuit packages have not been replaced.
 
 The upstream engine already contains a substantial rendering and simulation stack (PBR materials, soft sun and contact shadows, car reflections, screen-space ambient occlusion, wet-road rendering, rain effects, a 500 Hz vehicle model, hardpoint suspension, dynamic aerodynamics and thermal tyre simulation). A true engine overhaul must modify a writable fork of that source and audit each hosted asset's separate license before bundling or deploying it.
 
@@ -53,3 +55,15 @@ The audit also confirmed mobile-specific limits: the phone car-body texture budg
 A writable engine fork plus a staging deployment is the prerequisite for real renderer/model/physics commits to reach the running game. The immediate content target is one fully audited reference car (exterior, cockpit, wheels, underbody and engine bay where applicable) plus one complete circuit, with before/after visual captures, GPU/memory profiling and physics regression checks. The full phase gates are documented in the implementation plan.
 
 **Not completed:** the 1,000 requirements have not all been implemented. No new engine fork, car/engine-bay asset pack, circuit pack, shader overhaul, physics recalibration or Android device test is included in this documentation commit.
+
+
+## Engine-source batch now committed
+
+The first connected engine batch is committed at `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`:
+
+- new mobile default settings in `src/lib/settings/player-settings.ts`, guarded by regression checks in `scripts/verify/verify-adaptive-quality.ts`;
+- detailed LC-GT3 cockpit and steering wheel wired into `scripts/cars/build_lc_gt3_body.py`;
+- original static front-mid engine/cooling assembly in `scripts/cars/lc_gt3_v2/lc_gt3_engine_bay.py`;
+- generated cast-aluminium PBR colour, normal and ORM maps through `make_lc_gt3_textures.py` and `lc_gt3_materials.py`.
+
+The renderer governor remains enabled and physics code/parameters were not changed. No Blender GLB build, in-game visual review, Android device profiling, or staging deployment is claimed. This is the first implemented vertical slice, not the completed 1,000-feature overhaul.

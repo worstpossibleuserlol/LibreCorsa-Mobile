@@ -6,7 +6,7 @@ the Android app is a landscape, hardware-accelerated WebView client. it first di
 
 The **High Fidelity + Full Realism** action updates the simulator's existing `bugesera.settings.v1` record before navigating to `/play`: High graphics, 110% render scale, driver body, sharpening, road-detail blur, all visible cars, live mirrors and Full simulation realism. Automatic quality remains enabled as a sustained-load safety fallback.
 
-This is still an online client: the actual simulator is served from `https://librecorsa.org/play`. the pinned source under `engine/librecorsa/` is retained for auditing and future adaptation, but the app does **not** bundle or locally host the Next.js simulator. a network connection is required, and the website can change independently of the pinned source revision.
+This is still an online client: the actual simulator is served from `https://librecorsa.org/play`. the source under `engine/librecorsa/` is now a project-owned fork pinned at `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`. it is retained for development and audit, but the app does **not** bundle or locally host that Next.js simulator. the fork's current changes are not running in the Android app until a staging deployment is built and the WebView target is switched. a network connection is required, and the website can change independently of the pinned source revision.
 
 ## driving controls
 
@@ -47,3 +47,10 @@ the unit tests cover exact-host and subdomain matching, including lookalike-doma
 - a real Android device test is still required for touch behaviour.
 
 The About dialog retains the required linked **Powered by LibreCorsa** notice.
+
+
+## engine fork status
+
+The pinned submodule points to [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa), forked from the canonical [librecorsa/librecorsa](https://github.com/librecorsa/librecorsa) source. The initial engine batch is proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1): High-fidelity mobile defaults, the detailed reference-car cockpit, static engine/cooling geometry, and a cast-aluminium PBR map set.
+
+The engine source has not yet been deployed. This online wrapper still uses the upstream hosted URL, not the fork. The new reference-car asset generator has not been executed in Blender and must be built and visually reviewed before any generated GLB replaces the hosted car asset.

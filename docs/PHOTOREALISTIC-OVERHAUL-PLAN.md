@@ -16,16 +16,18 @@ The target is a demanding, visually rich racing simulator with realistic cars, c
 6. Profile the actual Android WebView on physical devices. A desktop browser build is not proof of Android performance.
 7. Do not call the result photorealistic until the real in-game result has been inspected and measured.
 
-## Architecture that currently blocks a true engine overhaul
+## Architecture and deployment status
 
-The Android app in this repository is an online WebView client. It loads the live simulator at `https://librecorsa.org/play`. The engine under `engine/librecorsa` is a Git submodule pinned to `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`; it points to the upstream `librecorsa/librecorsa` repository and is not a writable fork owned by this project.
+The Android app is an online WebView client and still loads `https://librecorsa.org/play`. The writable engine fork now exists at `https://github.com/worstpossibleuserlol/librecorsa`; `engine/librecorsa` is pinned to `cfa9fb6e5eb18ad35bc970a68528e28f5e889974` on `mobile-photoreal-overhaul`.
 
-Therefore:
-- Editing the Android launcher alone cannot change car meshes, shaders, physics, circuit geometry, or the live hosted simulator.
-- Editing the pinned submodule locally does not change the deployed website.
-- A real engine phase requires a writable, license-compliant engine fork, a pinned fork revision, and a deployment target controlled by this project. The Android WebView must then load that deployment, or the web runtime must be bundled and tested locally.
-- The current branch must not pretend that a launcher preset is a 3D engine overhaul.
+The first engine-source batch is committed and proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). It changes the mobile graphics defaults and integrates the detailed LC-GT3 cockpit, static engine/cooling geometry and a cast-aluminium PBR material pipeline into the reference-car build scripts.
 
+The remaining blocker is deployment and asset verification:
+- The Android app still loads the official hosted simulator. Source changes in the fork do not affect the live Android app until a controlled staging build is deployed and the WebView URL is deliberately changed.
+- The reference-car GLB has not been regenerated with Blender or reviewed in renders/in-game.
+- No separately hosted production car or track asset has been replaced.
+- Physics parameters were intentionally not changed in this first visual/asset pass.
+- The 1,000-item list remains a backlog; this commit does not implement all requirements.
 The upstream source is AGPL-3.0-or-later with additional terms at the audited revision. Preserve required notices and audit each hosted asset separately; the code license does not automatically license all cars, circuits, sounds, or branding.
 
 ## Verified foundation in the pinned upstream source
@@ -139,3 +141,25 @@ Every checklist line must eventually have:
 - a status of `not started`, `in progress`, `verified`, or `not applicable`.
 
 Do not mark a whole category complete because one subsystem file exists. Do not label the game photorealistic based on the launcher artwork or a graphics preset. The final claim requires verified in-game captures and Android measurements.
+
+
+## Current implementation checkpoint — first connected engine batch
+
+Fork commit: `cfa9fb6e5eb18ad35bc970a68528e28f5e889974`.
+
+Implemented in source:
+- high-fidelity mobile graphics defaults (High, 110% render scale, driver body, sharpening, road-detail blur, mirrors and all visible opponents; adaptive governor still enabled with a native-resolution floor);
+- detailed LC-GT3 cockpit and steering wheel integrated into the real GLB builder;
+- original static front-mid engine and cooling package integrated into the BODY export;
+- cast-aluminium PBR colour/normal/ORM map generation and material registration;
+- regression checks for the mobile graphics profile.
+
+Not yet verified:
+- GitHub Checks workflow has not reported any runs for this engine fork PR;
+- Blender generation of the revised GLB and its embedded PBR audit;
+- rendered-image or in-game inspection of the revised car;
+- physics telemetry, because no vehicle physics constants were changed;
+- Android WebView/GPU/thermal testing;
+- deployment of the fork to a staging site used by the app.
+
+Next step after code checks: build the LC-GT3 GLB with Blender, inspect the exported triangle/material/texture report, render exterior and cockpit views, correct any overlaps/clipping, and only then deploy the fork to staging.
