@@ -8,7 +8,7 @@ an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
 - canonical upstream: https://github.com/librecorsa/librecorsa
 - working engine fork: https://github.com/worstpossibleuserlol/librecorsa
-- pinned engine revision: `e119df87f6d80a6d8cff09d1bba0caaa9edd0546` (branch `mobile-photoreal-overhaul`)
+- pinned engine revision: `61fcb99c5764192e5d59a3a0afd8126c5ca5311d` (branch `mobile-photoreal-overhaul`)
 - engine PR: https://github.com/worstpossibleuserlol/librecorsa/pull/1
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
@@ -57,6 +57,6 @@ CI checks source compilation, unit tests and Android lint. no APK build or real-
 
 ## photorealistic overhaul
 
-The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `e119df87f6d80a6d8cff09d1bba0caaa9edd0546`. The first engine-source batch adds a High-fidelity mobile default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds a cast-aluminium PBR texture set. The fork PR is open for verification.
+The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`. The engine batch preserves the existing Medium touch-device default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, and adds cast-aluminium PBR textures. Blender CI now exports the GLB and renders a front/rear comparison; the corrected preview places the radiator behind the front fascia. The fork PR remains open for review.
 
-**Important:** the Android app still loads `https://librecorsa.org/play`. The fork has not been deployed to a staging site, the new reference-car GLB has not been built with Blender, and the changes are not yet visible in the live Android game.
+**Important:** the Android app still loads `https://librecorsa.org/play`. The fork is not deployed to staging or production, so its changes are not visible in the live Android game. The generated GLB is a CI review artifact; it has not replaced the separately hosted production car asset.
