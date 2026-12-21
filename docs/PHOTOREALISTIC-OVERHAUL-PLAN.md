@@ -18,13 +18,13 @@ The target is a demanding, visually rich racing simulator with realistic cars, c
 
 ## Architecture and deployment status
 
-The Android app is an online WebView client and still loads `https://librecorsa.org/play`. The writable engine fork now exists at `https://github.com/worstpossibleuserlol/librecorsa`; `engine/librecorsa` is pinned to `e119df87f6d80a6d8cff09d1bba0caaa9edd0546` on `mobile-photoreal-overhaul`.
+The Android app is an online WebView client and still loads `https://librecorsa.org/play`. The writable engine fork now exists at `https://github.com/worstpossibleuserlol/librecorsa`; `engine/librecorsa` is pinned to `61fcb99c5764192e5d59a3a0afd8126c5ca5311d` on `mobile-photoreal-overhaul`.
 
-The first engine-source batch is committed and proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). It changes the mobile graphics defaults and integrates the detailed LC-GT3 cockpit, static engine/cooling geometry and a cast-aluminium PBR material pipeline into the reference-car build scripts.
+The first engine-source batch is committed and proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). It preserves the existing Medium touch-device default and integrates the detailed LC-GT3 cockpit, static engine/cooling geometry and a cast-aluminium PBR material pipeline into the reference-car build scripts. Blender CI now generates the GLB and front/rear concept render; a radiator placement issue found in the first render has been corrected.
 
 The remaining blocker is deployment and asset verification:
 - The Android app still loads the official hosted simulator. Source changes in the fork do not affect the live Android app until a controlled staging build is deployed and the WebView URL is deliberately changed.
-- The reference-car GLB has not been regenerated with Blender or reviewed in renders/in-game.
+- The reference-car GLB has been generated with Blender and the exterior front/rear renders reviewed. The revised GLB has not yet been deployed or loaded in the hosted game.
 - No separately hosted production car or track asset has been replaced.
 - Physics parameters were intentionally not changed in this first visual/asset pass.
 - The 1,000-item list remains a backlog; this commit does not implement all requirements.
@@ -145,10 +145,10 @@ Do not mark a whole category complete because one subsystem file exists. Do not 
 
 ## Current implementation checkpoint — first connected engine batch
 
-Fork commit: `e119df87f6d80a6d8cff09d1bba0caaa9edd0546`.
+Fork commit: `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`.
 
 Implemented in source:
-- high-fidelity mobile graphics defaults (High, 110% render scale, driver body, sharpening, road-detail blur, mirrors and all visible opponents; adaptive governor still enabled with a native-resolution floor);
+- the existing Medium touch-device graphics default is preserved; a separate High Fidelity launcher profile is user-selectable;
 - detailed LC-GT3 cockpit and steering wheel integrated into the real GLB builder;
 - original static front-mid engine and cooling package integrated into the BODY export;
 - cast-aluminium PBR colour/normal/ORM map generation and material registration;
@@ -156,10 +156,10 @@ Implemented in source:
 
 Not yet verified:
 - GitHub Checks workflow has not reported any runs for this engine fork PR;
-- Blender generation of the revised GLB and its embedded PBR audit;
+- in-game visual review of the revised GLB after deployment (the Blender GLB export and embedded PBR audit have passed);
 - rendered-image or in-game inspection of the revised car;
 - physics telemetry, because no vehicle physics constants were changed;
 - Android WebView/GPU/thermal testing;
 - deployment of the fork to a staging site used by the app.
 
-Next step after code checks: build the LC-GT3 GLB with Blender, inspect the exported triangle/material/texture report, render exterior and cockpit views, correct any overlaps/clipping, and only then deploy the fork to staging.
+Next step after code checks: complete the full simulator/static-site CI, integrate the verified engine pin in the Android repo, then establish a controlled staging deployment before changing the WebView origin. The current deployment workflow targets production only.
