@@ -36,8 +36,8 @@ The upstream performance guide describes Medium as the default mobile preset, wi
 ## Verification status
 
 - Source changes are committed on the `mobile-visual-overhaul` branch.
-- The Android CI workflow must pass before this change is considered build-verified.
-- No APK build, real-device WebView test, GPU benchmark, texture-budget increase or engine-source modification is claimed here.
+- Android CI passed on the updated engine pin: JVM unit tests, Android lint and Java compilation succeeded.
+- No APK build, real-device WebView test, GPU benchmark or texture-budget increase is claimed here.
 
 
 ## 1,000-item photorealistic overhaul backlog
