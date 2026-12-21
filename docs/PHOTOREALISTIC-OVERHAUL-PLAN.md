@@ -154,12 +154,16 @@ Implemented in source:
 - cast-aluminium PBR colour/normal/ORM map generation and material registration;
 - regression checks for the mobile graphics profile.
 
-Not yet verified:
-- GitHub Checks workflow has not reported any runs for this engine fork PR;
-- in-game visual review of the revised GLB after deployment (the Blender GLB export and embedded PBR audit have passed);
-- rendered-image or in-game inspection of the revised car;
-- physics telemetry, because no vehicle physics constants were changed;
-- Android WebView/GPU/thermal testing;
-- deployment of the fork to a staging site used by the app.
+Verified by CI on engine commit `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`:
+- targeted LC-GT3 integration/PBR checks, deterministic texture generation, Python compilation and TypeScript typecheck passed;
+- Blender 4.5.18 generated the GLB and front/rear comparison; the exported PBR report has no missing required maps;
+- visual review found and corrected the radiator being ahead of the front fascia; the corrected render shows the nose grille unobstructed;
+- the Android branch now pins this exact engine commit as its `engine/librecorsa` submodule.
 
-Next step after code checks: complete the full simulator/static-site CI, integrate the verified engine pin in the Android repo, then establish a controlled staging deployment before changing the WebView origin. The current deployment workflow targets production only.
+Still pending:
+- the full simulator verification and static web build in [engine CI run 50753278631](https://github.com/worstpossibleuserlol/librecorsa/actions/runs/50753278631);
+- in-game visual review after the fork is deployed; no vehicle physics constants were changed in this pass;
+- Android WebView/GPU/thermal testing on real hardware;
+- a controlled staging deployment. The current deployment workflow targets production only.
+
+Next step: finish the full simulator/static-site CI, establish a separate staging target and credentials, deploy the fork there, and change the Android WebView origin only after the staging runtime and asset URLs are verified.
