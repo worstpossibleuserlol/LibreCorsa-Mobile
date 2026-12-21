@@ -17,11 +17,11 @@ the upstream project already has touch steering, separate throttle/brake pedals,
 
 ## Android client
 
-the native wrapper lives in `android/` and opens a bundled landscape driver hub in a hardware-accelerated WebView. the hub links to the live simulator, car catalogue and circuit browser, and offers a one-tap High graphics + Full realism profile using the simulator's own `bugesera.settings.v1` settings record. driving still takes place at `https://librecorsa.org/play`; the wrapper keeps local web storage/cookies and dispatches a blur event when the app backgrounds so upstream touch controls can release held inputs.
+the native wrapper lives in `android/` and opens a bundled landscape driver hub in a hardware-accelerated WebView. the hub links to the live simulator, car catalogue and circuit browser, and offers a one-tap High graphics + Full realism profile using the simulator's own `bugesera.settings.v1` settings record. driving still takes place at `https://librecorsa.org/play`; the wrapper keeps local web storage/cookies and dispatches a blur event when the app backgrounds so upstream touch controls can release held inputs. The hub now has a selectable **Festival UI** theme with a shared `bugesera.mobile.ui.theme` preference; the engine fork adds the matching theme toggle and palette to the simulator title menu and UI tokens. The theme is an original open-road festival-racing presentation, not Forza branding or copied artwork. The currently hosted production runtime does not include the fork's matching in-game theme yet.
 
 **network required:** the hosted website supplies the actual game and controls. the pinned submodule is not compiled into the app, and the deployed website may differ from the pinned source revision.
 
-see [android/README.md](android/README.md) for setup and limitations. automated checks run JVM unit tests, Android lint and Java compilation. they deliberately do not assemble an APK yet.
+see [android/README.md](android/README.md) for setup and limitations. CI runs the mobile-hub JavaScript smoke test, JVM unit tests, Android lint, Java compilation, and a debug APK assembly/upload.
 
 ## clone
 
@@ -53,7 +53,7 @@ git submodule update --init --recursive
 
 ## verification status
 
-CI checks source compilation, unit tests and Android lint. no APK build or real-device touch test is claimed until those are explicitly run.
+The latest recorded Android CI run assembled and uploaded a debug APK after JVM tests, Android lint and Java compilation. A real-device touch/WebGL test remains outstanding.
 
 ## photorealistic overhaul
 
