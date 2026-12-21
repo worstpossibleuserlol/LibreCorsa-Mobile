@@ -36,3 +36,20 @@ The upstream performance guide describes Medium as the default mobile preset, wi
 - Source changes are committed on the `mobile-visual-overhaul` branch.
 - The Android CI workflow must pass before this change is considered build-verified.
 - No APK build, real-device WebView test, GPU benchmark, texture-budget increase or engine-source modification is claimed here.
+
+
+## 1,000-item photorealistic overhaul backlog
+
+The full copy of the user's 1,000 numbered requirements is now tracked in [PHOTOREALISTIC-OVERHAUL-1000.md](PHOTOREALISTIC-OVERHAUL-1000.md). The execution sequence and source audit are in [PHOTOREALISTIC-OVERHAUL-PLAN.md](PHOTOREALISTIC-OVERHAUL-PLAN.md).
+
+## Pinned-engine audit
+
+The source revision pinned by this app already has major visual and simulation systems: a physically based sky/volumetric cloud path, rain and wet-road rendering, soft sun/contact-shadow code, screen-space AO, car material/reflection systems, tyre deformation/thermal simulation, suspension kinematics/compliance, aero and brake thermal models, and a fixed-step 500 Hz vehicle solver. Its physics documentation separates real-car telemetry from reference-data and engineering-plausibility checks.
+
+The audit also confirmed mobile-specific limits: the phone car-body texture budget is 96 MiB with automatic downscaling, and the High preset is not desktop Ultra/WebGPU. The current High Fidelity profile therefore selects a demanding existing mobile-compatible path; it does not create new shaders, textures, car geometry, circuits or physics features.
+
+## Next actual engine work
+
+A writable engine fork plus a staging deployment is the prerequisite for real renderer/model/physics commits to reach the running game. The immediate content target is one fully audited reference car (exterior, cockpit, wheels, underbody and engine bay where applicable) plus one complete circuit, with before/after visual captures, GPU/memory profiling and physics regression checks. The full phase gates are documented in the implementation plan.
+
+**Not completed:** the 1,000 requirements have not all been implemented. No new engine fork, car/engine-bay asset pack, circuit pack, shader overhaul, physics recalibration or Android device test is included in this documentation commit.

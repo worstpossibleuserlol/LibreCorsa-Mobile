@@ -40,7 +40,9 @@ git submodule update --init --recursive
 - `android/` — Android WebView client with a bundled driver hub and live online simulator
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
 - `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
-- `docs/MOBILE-VISUAL-OVERHAUL.md` — implemented driver-hub profile and remaining engine-overhaul work
+- `docs/MOBILE-VISUAL-OVERHAUL.md` — mobile graphics profile and verified engine integration status
+- `docs/PHOTOREALISTIC-OVERHAUL-1000.md` — the complete 1,000-item master checklist
+- `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md` — pinned-engine audit, architecture blocker and phased implementation gates
 - `LICENSES/LibreCorsa-LICENSE` — upstream AGPL license text
 
 ## required notices
@@ -50,3 +52,7 @@ the Android client is named **Gridline Mobile** to distinguish it from the offic
 ## verification status
 
 CI checks source compilation, unit tests and Android lint. no APK build or real-device touch test is claimed until those are explicitly run.
+
+## photorealistic overhaul
+
+The 1,000-item backlog and implementation sequence are now tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. The existing upstream engine already supplies substantial rendering and simulation systems; completing the overhaul requires a writable engine fork and a deployment the Android app actually loads. The current launcher/profile is not the completed engine overhaul.
