@@ -4,7 +4,7 @@
 
 The Android launcher now starts in an original, landscape-first driver hub with high-contrast navigation, direct routes to the hosted car catalogue, circuit browser and simulator, and a cinematic racing-game visual treatment. The design takes broad inspiration from modern open-world racing-game hubs without copying another game's logo, art or exact layout.
 
-The **High Fidelity + Full Realism** action writes only the following fields into the upstream simulator's existing `bugesera.settings.v1` record, preserving all other saved settings:
+The **Drive Now** and **Enter the Simulator** actions apply the High Fidelity + Full Realism profile before launching. The separate **High Fidelity + Full Realism** button saves the same profile without immediately leaving the hub. Both write only the following fields into the upstream simulator's existing `bugesera.settings.v1` record, preserving all other saved settings:
 
 | Setting | Value | Effect |
 |---|---:|---|

@@ -69,17 +69,17 @@
         <div class="eyebrow">MOTORSPORT · UNFILTERED</div>
         <h1 id="hero-title">OWN THE<br><span>APEX.</span></h1>
         <p class="lede">A serious driving simulator built around high-frequency vehicle physics, detailed race cars and demanding circuits. Pick your machine, choose a track and get on the line.</p>
-        <div class="actions"><a class="action primary" href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button></div>
+        <div class="actions"><a class="action primary" data-start-drive href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button></div>
         <div id="notice" role="status" aria-live="polite"></div>
       </section>
       <aside class="side-readout" aria-label="Simulator specifications">
-        <h2>SIMULATION PROFILE</h2><div class="metric"><span>PHYSICS STEP</span><b>500 HZ</b></div><div class="metric"><span>TYRE MODEL</span><b class="accent">FULL</b></div><div class="metric"><span>VISUAL PRESET</span><b class="accent">HIGH</b></div><div class="metric"><span>RENDER SCALE</span><b>110%</b></div>
+        <h2>TARGET PROFILE</h2><div class="metric"><span>PHYSICS STEP</span><b>500 HZ</b></div><div class="metric"><span>TYRE MODEL</span><b class="accent">FULL</b></div><div class="metric"><span>VISUAL PRESET</span><b class="accent">HIGH</b></div><div class="metric"><span>RENDER SCALE</span><b>110%</b></div>
       </aside>
     </main>
     <section class="deck" aria-label="Game sections">
       <a class="tile" href="/cars"><span class="number">01 / GARAGE</span><strong>CHOOSE YOUR CAR</strong><small>Browse the vehicle catalogue</small></a>
       <a class="tile" href="/circuits"><span class="number">02 / WORLD</span><strong>FIND YOUR CIRCUIT</strong><small>Explore tracks and layouts</small></a>
-      <a class="tile featured" href="/play"><span class="number">03 / ON TRACK</span><strong>ENTER THE SIMULATOR</strong><small>Full realism · weather · tyre wear · cockpit cameras</small></a>
+      <a class="tile featured" data-start-drive href="/play"><span class="number">03 / ON TRACK</span><strong>ENTER THE SIMULATOR</strong><small>Full realism · weather · tyre wear · cockpit cameras</small></a>
     </section>
     <footer class="bottom"><span>ONLINE CONTENT REQUIRED &nbsp;·&nbsp; GRAPHICS SETTINGS ARE SAVED ON THIS DEVICE</span><span class="powered"><a href="https://librecorsa.org/">Powered by LibreCorsa</a></span></footer>
   </div>
@@ -89,22 +89,60 @@
       const SETTINGS_KEY="bugesera.settings.v1";
       const button=document.getElementById("high-fidelity");
       const notice=document.getElementById("notice");
-      button.addEventListener("click",function(){
-        button.disabled=true;
-        button.textContent="APPLYING PROFILE…";
+
+      function applyHighFidelityProfile(){
         try{
           const raw=window.localStorage.getItem(SETTINGS_KEY);
           let saved={};
-          if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))saved=parsed;}
+          if(raw){
+            const parsed=JSON.parse(raw);
+            if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))saved=parsed;
+          }
           const oldGraphics=saved.graphics&&typeof saved.graphics==="object"?saved.graphics:{};
-          const updated={...saved,realism:"full",graphics:{...oldGraphics,quality:"high",renderScale:1.1,driverBody:true,autoQuality:true,autoQualityMinScale:1.0,sharpen:true,roadDetailBlur:true,maxVisibleCars:0,carMirrors:true}};
+          const updated={
+            ...saved,
+            realism:"full",
+            graphics:{
+              ...oldGraphics,
+              quality:"high",
+              renderScale:1.1,
+              driverBody:true,
+              autoQuality:true,
+              autoQualityMinScale:1.0,
+              sharpen:true,
+              roadDetailBlur:true,
+              maxVisibleCars:0,
+              carMirrors:true
+            }
+          };
           window.localStorage.setItem(SETTINGS_KEY,JSON.stringify(updated));
-          notice.textContent="HIGH VISUALS + FULL REALISM SAVED — STARTING SIMULATOR";
-          window.location.assign("/play");
+          return true;
         }catch(error){
+          notice.textContent="Could not save the profile. Open the simulator and change Graphics settings there.";
+          return false;
+        }
+      }
+
+      document.querySelectorAll("[data-start-drive]").forEach(function(link){
+        link.addEventListener("click",function(event){
+          event.preventDefault();
+          notice.textContent="APPLYING HIGH VISUALS + FULL REALISM…";
+          if(applyHighFidelityProfile()){
+            notice.textContent="PROFILE SAVED — STARTING SIMULATOR";
+            window.location.assign(link.getAttribute("href"));
+          }
+        });
+      });
+
+      button.addEventListener("click",function(){
+        button.disabled=true;
+        button.textContent="APPLYING PROFILE…";
+        if(applyHighFidelityProfile()){
+          button.textContent="PROFILE APPLIED ✓";
+          notice.textContent="HIGH VISUALS + FULL REALISM SAVED. DRIVE NOW WHEN READY.";
+        }else{
           button.disabled=false;
           button.textContent="HIGH FIDELITY + FULL REALISM";
-          notice.textContent="Could not save the preset. Open the simulator and change Graphics settings there.";
         }
       });
     })();
