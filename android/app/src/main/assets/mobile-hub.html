@@ -39,6 +39,8 @@
     .action.primary{border-color:var(--volt);background:var(--volt);color:#090b0d;box-shadow:0 12px 36px color-mix(in srgb,var(--volt) 18%,transparent)}
     .action.primary:hover{background:color-mix(in srgb,var(--volt) 82%,white)}.action .arrow{font-size:17px;line-height:0}
     .action:disabled{opacity:.65;cursor:wait;transform:none}
+    .action.applied{border-color:var(--volt);color:var(--volt);background:rgba(255,120,54,.12)}
+    .control-note{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.5;letter-spacing:.06em}
     .side-readout{position:absolute;right:max(24px,env(safe-area-inset-right));top:37%;width:190px;padding:16px 17px;background:rgba(5,7,11,.63);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 18px 55px rgba(0,0,0,.3)}
     .side-readout h2{margin:0 0 12px;color:var(--muted);font-size:9px;letter-spacing:.22em}
     .metric{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -70,7 +72,8 @@
         <div class="eyebrow">OPEN ROAD · MOTORSPORT FESTIVAL</div>
         <h1 id="hero-title">CHASE THE<br><span>OPEN ROAD.</span></h1>
         <p class="lede">A road-trip spirit with serious simulator physics. Take a car from the garage, pick a circuit, and get out on the road with detailed vehicles, changing weather and demanding handling.</p>
-        <div class="actions"><a class="action primary" data-start-drive href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button><button class="action" id="festival-theme" type="button" aria-pressed="true">FESTIVAL UI · ON</button></div>
+        <div class="actions"><a class="action primary" data-start-drive href="/play"><span class="arrow">▶</span> DRIVE NOW</a><button class="action" id="high-fidelity" type="button">HIGH FIDELITY + FULL REALISM</button><button class="action" id="mobile-controls" type="button" aria-pressed="false">COCKPIT + GAMEPAD TOUCH</button><button class="action" id="festival-theme" type="button" aria-pressed="true">FESTIVAL UI · ON</button></div>
+        <p class="control-note">mobile drive preset: driver-eye cockpit camera · left/right steering buttons · throttle and brake buttons · automatic gearbox</p>
         <div id="notice" role="status" aria-live="polite"></div>
       </section>
       <aside class="side-readout" aria-label="Simulator specifications">
@@ -90,6 +93,7 @@
       const SETTINGS_KEY="bugesera.settings.v1";
       const THEME_KEY="bugesera.mobile.ui.theme";
       const button=document.getElementById("high-fidelity");
+      const controlsButton=document.getElementById("mobile-controls");
       const themeButton=document.getElementById("festival-theme");
       const notice=document.getElementById("notice");
       let currentTheme="festival";
@@ -117,18 +121,47 @@
         applyTheme(currentTheme==="festival"?"classic":"festival",true);
       });
 
-      function applyHighFidelityProfile(){
+      function readSavedSettings(){
+        const raw=window.localStorage.getItem(SETTINGS_KEY);
+        if(!raw)return {};
+        const parsed=JSON.parse(raw);
+        return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{};
+      }
+
+      function applyMobileDrivingProfile(){
         try{
-          const raw=window.localStorage.getItem(SETTINGS_KEY);
-          let saved={};
-          if(raw){
-            const parsed=JSON.parse(raw);
-            if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))saved=parsed;
-          }
-          const oldGraphics=saved.graphics&&typeof saved.graphics==="object"?saved.graphics:{};
+          const saved=readSavedSettings();
+          const oldTouch=saved.touch&&typeof saved.touch==="object"?saved.touch:{};
           const updated={
             ...saved,
+            camera:"cockpit",
+            autoGearbox:true,
+            gamepadAssist:true,
+            touch:{...oldTouch,mode:"on",layout:"buttons",tiltSteer:false}
+          };
+          window.localStorage.setItem(SETTINGS_KEY,JSON.stringify(updated));
+          controlsButton.setAttribute("aria-pressed","true");
+          controlsButton.classList.add("applied");
+          controlsButton.textContent="COCKPIT + GAMEPAD TOUCH ✓";
+          return true;
+        }catch(error){
+          notice.textContent="Could not save the driving controls. Change Camera and Touch settings in the simulator.";
+          return false;
+        }
+      }
+
+      function applyHighFidelityProfile(){
+        try{
+          const saved=readSavedSettings();
+          const oldGraphics=saved.graphics&&typeof saved.graphics==="object"?saved.graphics:{};
+          const oldTouch=saved.touch&&typeof saved.touch==="object"?saved.touch:{};
+          const updated={
+            ...saved,
+            camera:"cockpit",
+            autoGearbox:true,
+            gamepadAssist:true,
             realism:"full",
+            touch:{...oldTouch,mode:"on",layout:"buttons",tiltSteer:false},
             graphics:{
               ...oldGraphics,
               quality:"high",
@@ -143,6 +176,9 @@
             }
           };
           window.localStorage.setItem(SETTINGS_KEY,JSON.stringify(updated));
+          controlsButton.setAttribute("aria-pressed","true");
+          controlsButton.classList.add("applied");
+          controlsButton.textContent="COCKPIT + GAMEPAD TOUCH ✓";
           return true;
         }catch(error){
           notice.textContent="Could not save the profile. Open the simulator and change Graphics settings there.";
@@ -159,6 +195,12 @@
             window.location.assign(link.getAttribute("href"));
           }
         });
+      });
+
+      controlsButton.addEventListener("click",function(){
+        if(applyMobileDrivingProfile()){
+          notice.textContent="FIRST-PERSON COCKPIT + DIGITAL MOBILE CONTROLS SAVED.";
+        }
       });
 
       button.addEventListener("click",function(){
