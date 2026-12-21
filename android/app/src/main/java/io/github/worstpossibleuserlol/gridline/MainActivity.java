@@ -260,6 +260,156 @@ public final class MainActivity extends Activity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
+    /**
+     * Small native quick menu for actions that should remain reachable even while the game is full-screen.
+     * Game settings are written to the upstream browser storage schema, then the page reloads so the normal
+     * upstream settings parser applies them. No parallel steering, rendering or physics implementation is added.
+     */
+    private void showAppMenu() {
+        final String[] actions = {
+                "resume game",
+                "graphics profile",
+                "first-person camera",
+                "about",
+                "exit"
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("Gridline Mobile")
+                .setItems(actions, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            dialog.dismiss();
+                            break;
+                        case 1:
+                            showGraphicsDialog();
+                            break;
+                        case 2:
+                            showCameraDialog();
+                            break;
+                        case 3:
+                            showAboutDialog();
+                            break;
+                        case 4:
+                            finish();
+                            break;
+                        default:
+                            dialog.dismiss();
+                    }
+                })
+                .show();
+    }
+
+    private void showGraphicsDialog() {
+        final String[] profiles = {
+                "high fidelity — fixed high preset",
+                "balanced — medium with adaptive quality",
+                "default mobile — medium with adaptive quality"
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("graphics profile")
+                .setItems(profiles, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            applyGameSettings(
+                                    "{quality:'high',autoQuality:false,renderScale:1,sharpen:true,maxVisibleCars:'auto'}",
+                                    "high fidelity selected"
+                            );
+                            break;
+                        case 1:
+                            applyGameSettings(
+                                    "{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}",
+                                    "balanced graphics selected"
+                            );
+                            break;
+                        case 2:
+                            applyGameSettings(
+                                    "{quality:'medium',autoQuality:true,sharpen:true,maxVisibleCars:'auto'}",
+                                    "default mobile graphics selected"
+                            );
+                            break;
+                        default:
+                            dialog.dismiss();
+                    }
+                })
+                .setNegativeButton("cancel", null)
+                .show();
+    }
+
+    private void showCameraDialog() {
+        final String[] cameras = {
+                "cockpit — driver's-eye view",
+                "dash — over-wheel view",
+                "chase — follow camera"
+        };
+        new AlertDialog.Builder(this)
+                .setTitle("default driving camera")
+                .setItems(cameras, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            applyGameSettings("{camera:'cockpit'}", "cockpit camera selected");
+                            break;
+                        case 1:
+                            applyGameSettings("{camera:'dash'}", "dash camera selected");
+                            break;
+                        case 2:
+                            applyGameSettings("{camera:'chase'}", "chase camera selected");
+                            break;
+                        default:
+                            dialog.dismiss();
+                    }
+                })
+                .setNegativeButton("cancel", null)
+                .show();
+    }
+
+    /**
+     * Apply a small, fixed JavaScript object literal to the documented upstream settings object.
+     * Only constants authored in this class are passed here; user text is never interpolated into JavaScript.
+     */
+    private void applyGameSettings(String patch, String successMessage) {
+        if (webView == null || !isOnGameOrigin()) {
+            Toast.makeText(this, "open the simulator before changing game settings", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String script =
+                "(function(){"
+                        + "try{"
+                        + "const key='bugesera.settings.v1';"
+                        + "const raw=window.localStorage.getItem(key);"
+                        + "let settings={};"
+                        + "if(raw){settings=JSON.parse(raw);"
+                        + "if(!settings||typeof settings!=='object'||Array.isArray(settings))return false;}"
+                        + "const patch=" + patch + ";"
+                        + "if(Object.prototype.hasOwnProperty.call(patch,'graphics')){"
+                        + "settings.graphics=Object.assign({},settings.graphics||{},patch.graphics);"
+                        + "}"
+                        + "if(Object.prototype.hasOwnProperty.call(patch,'camera')){settings.camera=patch.camera;}"
+                        + "window.localStorage.setItem(key,JSON.stringify(settings));"
+                        + "window.localStorage.setItem('bugesera.auto_quality_on_v2','1');"
+                        + "return true;"
+                        + "}catch(error){return false;}"
+                        + "})()";
+
+        webView.evaluateJavascript(script, value -> {
+            if ("true".equals(value)) {
+                Toast.makeText(this, successMessage + " — reloading game", Toast.LENGTH_SHORT).show();
+                webView.postDelayed(() -> {
+                    if (webView != null) webView.reload();
+                }, 250);
+            } else {
+                Toast.makeText(this, "could not save game settings", Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private boolean isOnGameOrigin() {
+        if (webView == null || webView.getUrl() == null) return false;
+        Uri uri = Uri.parse(webView.getUrl());
+        return "https".equalsIgnoreCase(uri.getScheme())
+                && GameHostPolicy.isAllowedHost(uri.getHost());
+    }
+
     private void showAboutDialog() {
         String copy = "unofficial online client. the simulator and its driving controls are served by the upstream website.\n\nPowered by LibreCorsa";
         SpannableString notice = new SpannableString(copy);
@@ -294,7 +444,7 @@ public final class MainActivity extends Activity {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
-            showAboutDialog();
+            showAppMenu();
         }
     }
 
