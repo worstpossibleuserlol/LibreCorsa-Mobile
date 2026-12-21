@@ -4,7 +4,7 @@
 
 The canonical simulator is [librecorsa/librecorsa](https://github.com/librecorsa/librecorsa), a browser application built with TypeScript, React/Next.js and Three.js/WebGL2. Its simulation includes a 500 Hz fixed-step vehicle model, 6-DOF chassis dynamics, tyre thermal/wear modelling, suspension geometry, aerodynamics and weather.
 
-A writable project fork now lives at [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa). The Android repository's `engine/librecorsa` submodule is pinned to fork commit `e119df87f6d80a6d8cff09d1bba0caaa9edd0546` on `mobile-photoreal-overhaul`. The initial source changes are proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). Pinning the commit keeps the checkout reproducible; upstream changes do not silently enter the app.
+A writable project fork now lives at [worstpossibleuserlol/librecorsa](https://github.com/worstpossibleuserlol/librecorsa). The Android repository's `engine/librecorsa` submodule is pinned to fork commit `61fcb99c5764192e5d59a3a0afd8126c5ca5311d` on `mobile-photoreal-overhaul`. The initial source changes are proposed in [engine PR #1](https://github.com/worstpossibleuserlol/librecorsa/pull/1). Pinning the commit keeps the checkout reproducible; upstream changes do not silently enter the app.
 
 
 ## Android runtime and deployment status
@@ -45,10 +45,10 @@ References:
 
 ## First fork implementation batch
 
-At fork commit `e119df87f6d80a6d8cff09d1bba0caaa9edd0546`:
+At fork commit `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`:
 
 - The default touch-device graphics profile selects High, 110% render scale, driver body, sharpening, road-detail blur, live mirrors and all visible cars. The adaptive quality governor remains enabled with a 100% render-resolution floor; it may still step down other effects.
 - The reference LC-GT3 builder now imports the detailed cockpit/steering-wheel generator, adds an original static engine/cooling assembly, and passes those assets through the existing PBR material and UV exporter.
 - A tileable cast-aluminium base-colour, normal and ORM texture set is included.
 
-This is an initial vertical slice, not completion of the 1,000-item backlog. The existing LC-GT3 panel system already animates its BONNET node to a 42-degree opening; the new engine components are static beneath it, with no animated internals or service simulation. Blender GLB generation and visual review have not been performed.
+This is an initial vertical slice, not completion of the 1,000-item backlog. The existing LC-GT3 panel system already animates its BONNET node to a 42-degree opening; the new engine components are static beneath it, with no animated internals or service simulation. Blender 4.5.18 now builds the reference-car GLB and a front/rear concept comparison. The first render exposed a radiator placed ahead of the fascia; the cooling pack was moved behind it and the corrected render shows the grille unobstructed. This is a review artifact, not a deployed production car.
