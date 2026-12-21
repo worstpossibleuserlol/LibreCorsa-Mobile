@@ -42,7 +42,7 @@ git submodule update --init --recursive
 - `android/` — Android WebView client with a bundled driver hub and live online simulator
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
 - `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
-- `docs/cars/mobile-concept-import.md` — licensed fictional concept-car candidates and the 232-car import acceptance gates
+- `engine/librecorsa/docs/cars/mobile-concept-import.md` — licensed fictional concept-car candidates and the 232-car import acceptance gates
 - `engine/librecorsa/scripts/cars/sources/mobile-concept-candidates.json` — machine-readable non-playable import manifest
 - `docs/MOBILE-VISUAL-OVERHAUL.md` — mobile graphics profile and verified engine integration status
 - `docs/PHOTOREALISTIC-OVERHAUL-1000.md` — the complete 1,000-item master checklist
