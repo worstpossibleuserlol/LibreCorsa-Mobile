@@ -14,7 +14,7 @@ verified upstream files at `0c8c1a1dbcf54fecdc40cc320063a0e1526a0b3b`:
 - `src/components/LibreCorsaSimulator.tsx` — selects touch mode automatically when the device reports a coarse pointer and the saved setting is `auto`.
 - `src/components/F1TelemetryHud.tsx` — mounts `TouchControls` in the live HUD when touch controls are enabled.
 
-the default touch settings are `mode: "auto"` and `layout: "sliders"`. the slider layout gives the left thumb analogue steering and the right thumb separate throttle and brake pedals. the upstream component also supports virtual-wheel steering, digital steering buttons, tilt steering, shift actions, reverse/drive, boost/overtake and camera cycling where the current car supports them.
+the default touch settings are `mode: "auto"` and `layout: "sliders"`. the slider layout gives the left thumb analogue steering and the right thumb separate throttle and brake pedals. the upstream component also supports virtual-wheel steering, digital steering buttons, tilt steering, shift actions, reverse/drive, boost/overtake and camera cycling where the current car supports them. The Android driver hub now has a **Cockpit + Gamepad Touch** profile. It writes `camera: "cockpit"`, `touch.mode: "on"`, `touch.layout: "buttons"`, `autoGearbox: true` and `gamepadAssist: true` into the existing `bugesera.settings.v1` record. The digital layout uses the simulator's native left/right, throttle and brake hold controls; it is not a decorative overlay.
 
 ## android client integration
 
@@ -24,15 +24,9 @@ the wrapper dispatches a window blur event before pausing its WebView so held to
 
 the Android URL allowlist is covered by JVM tests: the official host and its subdomains are accepted, case-insensitively, while lookalike and suffix-attack hostnames are rejected.
 
-## automated checks (no APK)
+## automated checks and APK
 
-GitHub Actions runs the following without assembling or uploading an APK:
-
-```sh
-gradle --no-daemon -p android :app:testDebugUnitTest :app:lintDebug :app:compileDebugJavaWithJavac
-```
-
-the checks validate Android Java compilation, Android lint and the host-policy unit tests. passing these checks does not prove real-device touch or WebGL behavior.
+The Android workflow runs the mobile-hub JavaScript smoke test, JVM unit tests, Android lint, Java compilation, then `:app:assembleDebug` and uploads the debug APK as a 14-day GitHub Actions artifact. This verifies packaging, not store signing or installation on a physical device. Passing CI does not prove real-device touch or WebGL behaviour.
 
 ## device acceptance checks
 
@@ -48,4 +42,4 @@ the checks validate Android Java compilation, Android lint and the host-policy u
 
 ## current status
 
-the repository contains an Android WebView client, URL-policy unit tests and an automated validation workflow. the touch input/physics path is supplied by the hosted upstream website, not bundled from the submodule. no APK build or real-device control test is claimed yet. graphics work remains queued until the device acceptance checks are complete.
+the repository contains an Android WebView client, URL-policy unit tests, a tested hub-settings smoke test and a CI workflow that assembles a debug APK. the touch input/physics path is supplied by the hosted upstream website, not bundled from the submodule. the hub now selects the existing cockpit camera and digital touch-control layout before launching `/play`. no real-device control, GPU, thermal or WebGL test is claimed. The application still loads the official hosted runtime rather than the fork.

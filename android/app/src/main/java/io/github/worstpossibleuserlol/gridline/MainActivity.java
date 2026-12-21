@@ -28,8 +28,15 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
 public final class MainActivity extends Activity {
     private static final String GAME_URL = "https://librecorsa.org/play";
+    private static final String HOME_BASE_URL = "https://librecorsa.org/";
+    private static final String HOME_ASSET = "mobile-hub.html";
     private static final String SAVED_WEB_STATE = "gridline.web_state";
 
     private FrameLayout root;
@@ -61,7 +68,7 @@ public final class MainActivity extends Activity {
         if (savedWebState != null && webView.restoreState(savedWebState) != null) {
             // Restore the current page and navigation history after process recreation.
         } else {
-            webView.loadUrl(GAME_URL);
+            loadMobileHub();
         }
     }
 
@@ -108,7 +115,7 @@ public final class MainActivity extends Activity {
         errorView.setOnClickListener(v -> {
             errorView.setVisibility(View.GONE);
             progress.setVisibility(View.VISIBLE);
-            webView.loadUrl(GAME_URL);
+            retryCurrentPage();
         });
         root.addView(
                 errorView,
@@ -119,6 +126,38 @@ public final class MainActivity extends Activity {
         );
 
         setContentView(root);
+    }
+
+
+    private void loadMobileHub() {
+        StringBuilder html = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(getAssets().open(HOME_ASSET), StandardCharsets.UTF_8)
+        )) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                html.append(line).append('\n');
+            }
+            webView.loadDataWithBaseURL(
+                    HOME_BASE_URL,
+                    html.toString(),
+                    "text/html",
+                    "UTF-8",
+                    null
+            );
+        } catch (IOException exception) {
+            // Keep the simulator reachable if the bundled menu asset is missing.
+            webView.loadUrl(GAME_URL);
+        }
+    }
+
+    private void retryCurrentPage() {
+        String currentUrl = webView == null ? null : webView.getUrl();
+        if (currentUrl == null || currentUrl.equals(HOME_BASE_URL)) {
+            loadMobileHub();
+        } else {
+            webView.reload();
+        }
     }
 
     private void configureWebView() {
@@ -282,7 +321,7 @@ public final class MainActivity extends Activity {
         message.setPadding(dp(24), dp(18), dp(24), dp(8));
 
         new AlertDialog.Builder(this)
-                .setTitle("Gridline Mobile")
+                .setTitle("LibreCorsa Mobile")
                 .setView(message)
                 .setNegativeButton("exit", (dialog, which) -> finish())
                 .setPositiveButton("resume", (dialog, which) -> dialog.dismiss())
