@@ -8,12 +8,12 @@ an Android-focused adaptation of the open-source LibreCorsa racing simulator.
 
 - canonical upstream: https://github.com/librecorsa/librecorsa
 - working engine fork: https://github.com/worstpossibleuserlol/librecorsa
-- pinned engine revision: `dd646b6361fd9db23bccbedb465eb36338efd297` (branch `mobile-photoreal-overhaul`)
+- pinned engine revision: `3358a776bcc39794e3a2703bbebd470c95c01a3a` (branch `mobile-photoreal-overhaul`)
 - engine PR: https://github.com/worstpossibleuserlol/librecorsa/pull/1
 - engine stack: TypeScript, Three.js, WebGL2 and browser APIs
 - license: AGPL-3.0-or-later, with upstream additional terms
 
-the upstream project already has touch steering, separate throttle/brake pedals, configurable control layouts and multi-touch pointer handling. the Android wrapper loads that same simulator so there is only one input-to-physics path.
+the upstream project already has touch steering, separate throttle/brake pedals, configurable control layouts and multi-touch pointer handling. The Android hub can select the actual driver-eye cockpit camera and native digital gamepad-style touch controls by writing to the existing settings record. the Android wrapper loads that same simulator so there is only one input-to-physics path.
 
 ## Android client
 
@@ -42,6 +42,8 @@ git submodule update --init --recursive
 - `android/` — Android WebView client with a bundled driver hub and live online simulator
 - `docs/UPSTREAM-INTEGRATION.md` — integration architecture and licensing obligations
 - `docs/MOBILE-CONTROLS.md` — verified upstream touch-input architecture and mobile acceptance checks
+- `docs/cars/mobile-concept-import.md` — licensed fictional concept-car candidates and the 232-car import acceptance gates
+- `engine/librecorsa/scripts/cars/sources/mobile-concept-candidates.json` — machine-readable non-playable import manifest
 - `docs/MOBILE-VISUAL-OVERHAUL.md` — mobile graphics profile and verified engine integration status
 - `docs/PHOTOREALISTIC-OVERHAUL-1000.md` — the complete 1,000-item master checklist
 - `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md` — pinned-engine audit, architecture blocker and phased implementation gates
@@ -57,6 +59,6 @@ The latest recorded Android CI run assembled and uploaded a debug APK after JVM 
 
 ## photorealistic overhaul
 
-The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `61fcb99c5764192e5d59a3a0afd8126c5ca5311d`. The engine batch preserves the existing Medium touch-device default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, adds cast-aluminium PBR textures and upgrades the LC-GT3 tyre PBR maps to 1024px with 128-segment tyre geometry. Blender CI now exports the GLB and renders a front/rear comparison; the corrected preview places the radiator behind the front fascia. The fork PR remains open for review.
+The 1,000-item backlog and implementation sequence are tracked in `docs/PHOTOREALISTIC-OVERHAUL-1000.md` and `docs/PHOTOREALISTIC-OVERHAUL-PLAN.md`. A writable engine fork is now pinned at `3358a776bcc39794e3a2703bbebd470c95c01a3a`. The engine batch preserves the existing Medium touch-device default, integrates the detailed LC-GT3 cockpit and static engine/cooling geometry into the reference-car GLB builder, adds cast-aluminium PBR textures and upgrades the LC-GT3 tyre PBR maps to 1024px with 128-segment tyre geometry. Blender CI now exports the GLB and renders a front/rear comparison; the corrected preview places the radiator behind the front fascia. Five CC BY 4.0 concept-car models are recorded as non-playable import candidates with fictional marques; they are not yet in the picker, and the 232-car target is not met. The fork PR remains open for review.
 
 **Important:** the Android app still loads `https://librecorsa.org/play`. The fork is not deployed to staging or production, so its changes are not visible in the live Android game. The generated GLB is a CI review artifact; it has not replaced the separately hosted production car asset.
