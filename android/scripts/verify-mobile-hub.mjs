@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 
 const html = readFileSync(new URL("../app/src/main/assets/mobile-hub.html", import.meta.url), "utf8");
-const scriptMatch = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
 
 assert.ok(scriptMatch, "mobile hub must contain its controller script");
 assert.ok(html.includes('id="festival-theme"'), "mobile hub must expose the festival theme switch");
